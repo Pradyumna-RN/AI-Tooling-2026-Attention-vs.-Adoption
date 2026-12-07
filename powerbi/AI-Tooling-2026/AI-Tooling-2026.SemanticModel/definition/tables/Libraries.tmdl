@@ -5,9 +5,9 @@ table Libraries
 		formatString: 0.00,,"M"
 		lineageTag: c1c855e9-b183-572e-8da4-b16e52f6fc40
 
-	measure 'Stars' = SUM(Libraries[Stars])
+	measure 'Stars Total' = SUM(Libraries[Stars])
 		formatString: #,0
-		lineageTag: 42161196-61f6-57d6-8e02-f4aa46751b49
+		lineageTag: 59b630c1-2f8e-5c55-ab1f-f507746f4656
 
 	measure 'Releases' = SUM(Libraries[Releases12m])
 		formatString: #,0

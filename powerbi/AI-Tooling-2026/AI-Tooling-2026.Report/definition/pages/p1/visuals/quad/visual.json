@@ -61,12 +61,12 @@
                       "Entity": "Libraries"
                     }
                   },
-                  "Property": "Stars"
+                  "Property": "Stars Total"
                 }
               },
-              "queryRef": "Libraries.Stars",
-              "nativeQueryRef": "Stars",
-              "displayName": "Stars"
+              "queryRef": "Libraries.Stars Total",
+              "nativeQueryRef": "Stars Total",
+              "displayName": "Stars Total"
             }
           ]
         },

@@ -1,0 +1,29 @@
+table TopIssues
+	lineageTag: d7c1b433-133b-53df-ba1c-c61d59aab751
+
+	measure 'Issues per 1k' = SUM(TopIssues[OpenIssuesPer1k])
+		formatString: 0.0
+		lineageTag: 395bebcb-0702-5b71-b932-9d47cf2fbfe7
+
+	column Tool
+		dataType: string
+		lineageTag: 69c9576e-e63b-5bad-8048-79df5597c5b4
+		summarizeBy: none
+		sourceColumn: Tool
+
+	column OpenIssuesPer1k
+		dataType: double
+		lineageTag: 89893076-1612-56b5-8f58-741d36eecbd8
+		formatString: 0.0
+		summarizeBy: sum
+		sourceColumn: OpenIssuesPer1k
+
+	partition TopIssues = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\TopIssues.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Tool", type text}, {"OpenIssuesPer1k", type number}})
+				in
+				    Typed

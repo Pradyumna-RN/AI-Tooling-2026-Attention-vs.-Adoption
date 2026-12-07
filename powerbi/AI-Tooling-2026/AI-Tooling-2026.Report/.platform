@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
     "type": "Report",
-    "displayName": "AI Tooling 2026"
+    "displayName": "Attention vs. Adoption"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "07737a13-bba9-5c43-b0e8-cbe8eb57c452"
+    "logicalId": "0c059a44-980b-5d57-8a4e-608208aac9c1"
   }
 }
