@@ -1,0 +1,133 @@
+table Tools
+	lineageTag: 17614015-b16a-5e82-9dcc-8a5991d59514
+
+	measure 'Tools Tracked' = COUNTROWS(Tools)
+		formatString: #,0
+		lineageTag: b21d26f3-02bf-5827-8956-60b0dd53acef
+
+	measure 'Total Installs' = SUM(Tools[MonthlyInstalls])
+		formatString: 0.00,,,"bn"
+		lineageTag: 7a0da832-7982-5e45-b799-2371518f2f3a
+
+	measure 'Total Stars' = SUM(Tools[Stars])
+		formatString: 0.00,,"M"
+		lineageTag: 580c5821-8cf1-50f4-8c71-2471d02810e4
+
+	measure 'Top2 Share' = DIVIDE(SUMX(TOPN(2, Tools, Tools[MonthlyInstalls], DESC), Tools[MonthlyInstalls]), [Total Installs])
+		formatString: 0.0%
+		lineageTag: 4e7aede9-72c4-51fa-800a-33ce251b893d
+
+	measure 'No Release 12m' = CALCULATE(COUNTROWS(Tools), Tools[Releases12m] = 0, Tools[HasPackage] = 1)
+		formatString: #,0
+		lineageTag: 3b82bdbe-d3f4-566d-8053-23f5b6344548
+
+	column Tool
+		dataType: string
+		lineageTag: c02648c1-f1ce-5738-b55c-9e41122ea744
+		summarizeBy: none
+		sourceColumn: Tool
+
+	column Category
+		dataType: string
+		lineageTag: 34206672-ba7e-534f-92e2-e1309cca616a
+		summarizeBy: none
+		sourceColumn: Category
+
+	column Repo
+		dataType: string
+		lineageTag: 9fb1c06f-23e9-5f6b-a987-879409d9ce40
+		summarizeBy: none
+		sourceColumn: Repo
+
+	column Stars
+		dataType: int64
+		lineageTag: 64af1a81-9bb3-508d-a50e-20af8db4825e
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Stars
+
+	column MonthlyInstalls
+		dataType: int64
+		lineageTag: 909671f4-7d03-5770-abb5-c09d02953dcf
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: MonthlyInstalls
+
+	column InstallsPerStar
+		dataType: double
+		lineageTag: cf1ae139-adf7-56b4-80f2-57f12dbcc3c7
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: InstallsPerStar
+
+	column Releases12m
+		dataType: int64
+		lineageTag: 13ebb3af-e067-5541-bd7b-e462924dc868
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Releases12m
+
+	column DaysSincePush
+		dataType: int64
+		lineageTag: 8f36a673-db78-5131-978e-22b84dc40d14
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: DaysSincePush
+
+	column OpenIssuesPer1k
+		dataType: double
+		lineageTag: a8f7f4e7-68c8-52d8-b60e-ff571146df7b
+		formatString: 0.0
+		summarizeBy: sum
+		sourceColumn: OpenIssuesPer1k
+
+	column AdoptionScore
+		dataType: double
+		lineageTag: 2b6bf155-b8a6-5bd6-a7b6-bb95bbe0df56
+		formatString: 0.0
+		summarizeBy: sum
+		sourceColumn: AdoptionScore
+
+	column HypeScore
+		dataType: double
+		lineageTag: 70fc2e1c-308b-543a-9fa5-4fe0bd435632
+		formatString: 0.0
+		summarizeBy: sum
+		sourceColumn: HypeScore
+
+	column HypeGap
+		dataType: double
+		lineageTag: 4f6d6c9e-dd3f-58b9-b5da-53004305f060
+		formatString: +0.0;-0.0;0.0
+		summarizeBy: sum
+		sourceColumn: HypeGap
+
+	column Quadrant
+		dataType: string
+		lineageTag: cc4443bd-a976-5a27-afa8-b2f0e6b5f0d4
+		summarizeBy: none
+		sourceColumn: Quadrant
+
+	column HasPackage
+		dataType: int64
+		lineageTag: 48f7eb06-f7fe-53a5-bd04-eecc97784168
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: HasPackage
+
+	column AgeYears
+		dataType: double
+		lineageTag: ee0ec0b8-8ad4-550f-aa9e-9602ad8b312b
+		formatString: 0.0
+		summarizeBy: sum
+		sourceColumn: AgeYears
+
+	partition Tools = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Tools.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Tool", type text}, {"Category", type text}, {"Repo", type text}, {"Stars", Int64.Type}, {"MonthlyInstalls", Int64.Type}, {"InstallsPerStar", type number}, {"Releases12m", Int64.Type}, {"DaysSincePush", Int64.Type}, {"OpenIssuesPer1k", type number}, {"AdoptionScore", type number}, {"HypeScore", type number}, {"HypeGap", type number}, {"Quadrant", type text}, {"HasPackage", Int64.Type}, {"AgeYears", type number}})
+				in
+				    Typed
