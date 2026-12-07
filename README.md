@@ -1,5 +1,7 @@
 # AI Tooling 2026 — Attention vs. Adoption
 
+![Dashboard preview](assets/dashboard.png)
+
 **Business question:** if you were choosing an AI stack — or deciding where to spend DevRel and platform budget — would you follow GitHub stars? Or are stars a misleading proxy for actual use?
 
 **Answer:** they diverge sharply. Across 24 AI developer tools, **two SDKs absorb 68% of all monthly package installs**, while several of the most-starred agent frameworks sit far below their attention. The interesting signal is the *gap* between attention and adoption — and the maintenance behaviour underneath it.
