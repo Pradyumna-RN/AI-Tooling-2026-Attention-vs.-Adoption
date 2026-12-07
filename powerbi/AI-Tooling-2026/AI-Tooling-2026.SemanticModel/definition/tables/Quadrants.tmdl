@@ -1,0 +1,47 @@
+table Quadrants
+	lineageTag: 359865c2-4cb5-54c3-ad5a-c67312e97dfe
+
+	measure 'Quadrant Tools' = SUM(Quadrants[Tools])
+		formatString: #,0
+		lineageTag: 35bbe648-a19d-5fc5-a6e6-6f17bd5f5eda
+
+	measure 'Quadrant Installs' = SUM(Quadrants[Installs])
+		formatString: 0.00,,"M"
+		lineageTag: f5cb111e-1ed6-5e96-96cd-fa8487dae73c
+
+	column Quadrant
+		dataType: string
+		lineageTag: 1e052682-38a4-5890-8404-2c08e52c85fb
+		summarizeBy: none
+		sourceColumn: Quadrant
+
+	column Tools
+		dataType: int64
+		lineageTag: 1c225698-7baa-5475-84c7-e726785f1561
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Tools
+
+	column Installs
+		dataType: int64
+		lineageTag: 9a289bdb-0c2b-5060-aa81-e8b945dfa235
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Installs
+
+	column Stars
+		dataType: int64
+		lineageTag: a6ff9de3-d376-5b47-9ed6-d75bad655672
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Stars
+
+	partition Quadrants = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Quadrants.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Quadrant", type text}, {"Tools", Int64.Type}, {"Installs", Int64.Type}, {"Stars", Int64.Type}})
+				in
+				    Typed

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
     "type": "Report",
-    "displayName": "Attention vs. Adoption"
+    "displayName": "Overview"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "0c059a44-980b-5d57-8a4e-608208aac9c1"
+    "logicalId": "48f7e89d-2221-5e19-9135-d50f27bc3bb8"
   }
 }

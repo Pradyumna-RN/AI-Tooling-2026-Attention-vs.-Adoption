@@ -13,3 +13,7 @@ relationship ffd760b3-20eb-59a8-a914-c17c840b4a3e
 relationship b645ddbb-074d-5727-99cb-c54031975ec3
 	fromColumn: Libraries.Tool
 	toColumn: Tools.Tool
+
+relationship 103dca06-a6ab-5ed9-8400-39c7b7d8e727
+	fromColumn: TopInstalls.Tool
+	toColumn: Tools.Tool

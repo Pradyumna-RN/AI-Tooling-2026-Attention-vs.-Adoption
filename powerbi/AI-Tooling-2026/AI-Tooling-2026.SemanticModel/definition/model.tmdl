@@ -6,7 +6,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["Tools", "Libraries", "TopGap", "TopAdoption", "TopIssues"]
+annotation PBI_QueryOrder = ["Tools", "Libraries", "TopGap", "TopAdoption", "TopIssues", "Quadrants", "TopInstalls", "Categories"]
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
@@ -19,3 +19,9 @@ ref table TopGap
 ref table TopAdoption
 
 ref table TopIssues
+
+ref table Quadrants
+
+ref table TopInstalls
+
+ref table Categories

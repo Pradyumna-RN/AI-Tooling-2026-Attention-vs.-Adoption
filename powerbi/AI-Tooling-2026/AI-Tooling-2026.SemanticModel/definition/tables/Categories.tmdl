@@ -1,0 +1,51 @@
+table Categories
+	lineageTag: c53a4c8e-daa8-5094-817a-5184f8339575
+
+	measure 'Category Tools' = SUM(Categories[Tools])
+		formatString: #,0
+		lineageTag: f92d76ba-5172-53a7-bff8-de6bacf26de4
+
+	measure 'Category Installs' = SUM(Categories[Installs])
+		formatString: 0.00,,"M"
+		lineageTag: 7604ca0b-2088-56f5-9a1a-48b076593351
+
+	measure 'Category Stars' = SUM(Categories[Stars])
+		formatString: 0.00,,"M"
+		lineageTag: 69908190-ebea-57f5-9cbf-482a6b3a22f3
+
+	column Category
+		dataType: string
+		lineageTag: 74926829-66c3-587f-b942-54e1cd30ac80
+		summarizeBy: none
+		sourceColumn: Category
+
+	column Tools
+		dataType: int64
+		lineageTag: 9f8306b4-bb5a-5270-985c-52f82be810e4
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Tools
+
+	column Installs
+		dataType: int64
+		lineageTag: f774c1a2-d538-5a1d-a8ed-e841a61bfbce
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Installs
+
+	column Stars
+		dataType: int64
+		lineageTag: 63e83bee-bfe6-5384-aef4-8e2b5cbd2d99
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Stars
+
+	partition Categories = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Categories.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Category", type text}, {"Tools", Int64.Type}, {"Installs", Int64.Type}, {"Stars", Int64.Type}})
+				in
+				    Typed

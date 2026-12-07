@@ -1,0 +1,29 @@
+table TopInstalls
+	lineageTag: 212b1bde-2e85-5698-b36f-dc4d4716a5e1
+
+	measure 'Tool Installs' = SUM(TopInstalls[MonthlyInstalls])
+		formatString: 0.00,,"M"
+		lineageTag: c6d04b02-19e0-5a03-abac-50186cba0fec
+
+	column Tool
+		dataType: string
+		lineageTag: 7ac2a3b7-03d3-52a9-a3e2-7b36650a4740
+		summarizeBy: none
+		sourceColumn: Tool
+
+	column MonthlyInstalls
+		dataType: int64
+		lineageTag: c6a9eb62-fe2a-54ef-8840-b66ca925fde3
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: MonthlyInstalls
+
+	partition TopInstalls = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\TopInstalls.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Tool", type text}, {"MonthlyInstalls", Int64.Type}})
+				in
+				    Typed
