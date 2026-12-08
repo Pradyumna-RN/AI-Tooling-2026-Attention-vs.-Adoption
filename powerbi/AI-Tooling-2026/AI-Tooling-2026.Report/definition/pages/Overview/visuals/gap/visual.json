@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 234,
-    "z": 2000,
+    "z": 1000,
     "height": 304,
     "width": 740,
-    "tabOrder": 2000
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -290,6 +290,17 @@
                 }
               }
             },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6B6D7A'"
+                    }
+                  }
+                }
+              }
+            },
             "labelColor": {
               "solid": {
                 "color": {
@@ -343,6 +354,17 @@
               "expr": {
                 "Literal": {
                   "Value": "9.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6B6D7A'"
+                    }
+                  }
                 }
               }
             },
@@ -400,7 +422,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Attention–adoption gap — top 10 by |gap|'"
+                  "Value": "'Attention\u2013adoption gap \u2014 top 10 by |gap|'"
                 }
               }
             },

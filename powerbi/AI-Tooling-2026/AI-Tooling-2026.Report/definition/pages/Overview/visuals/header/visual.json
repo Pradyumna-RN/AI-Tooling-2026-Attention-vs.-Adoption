@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 0,
-    "z": 3000,
+    "z": 1000,
     "height": 96,
     "width": 1280,
-    "tabOrder": 3000
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,12 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "● LIVE DATA · GITHUB + NPM + PYPI · DEC 2026",
+                    "value": "\u25cf LIVE DATA \u00b7 GITHUB + NPM + PYPI \u00b7 DEC 2026",
                     "textStyle": {
-                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",
-                      "color": "#2dd4bf"
+                      "fontWeight": "bold",
+                      "color": "#2DD4BF"
                     }
                   }
                 ]
@@ -34,10 +34,10 @@
                   {
                     "value": "AI tooling: attention is not adoption",
                     "textStyle": {
-                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "22pt",
-                      "color": "#ffffff"
+                      "fontWeight": "bold",
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -45,11 +45,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Stars measure attention. Installs measure adoption. The gap between them is the story.   →   Page 2: adoption map, maintenance & all 24 tools",
+                    "value": "Stars measure attention. Installs measure adoption. The gap between them is the story.   \u2192   Page 2: adoption map, maintenance & all 24 tools",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
-                      "color": "#c7c5f5"
+                      "color": "#C7C5F5"
                     }
                   }
                 ]
@@ -164,6 +164,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   }
 }

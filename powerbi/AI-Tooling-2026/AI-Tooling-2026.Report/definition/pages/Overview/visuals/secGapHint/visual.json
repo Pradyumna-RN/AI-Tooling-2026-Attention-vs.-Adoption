@@ -4,10 +4,10 @@
   "position": {
     "x": 724,
     "y": 198,
-    "z": 13000,
+    "z": 1000,
     "height": 32,
     "width": 532,
-    "tabOrder": 13000
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,14 +19,15 @@
               {
                 "textRuns": [
                   {
-                    "value": "Hype − adoption · amber = hyped · teal = workhorse · + = more attention than usage",
+                    "value": "Hype \u2212 adoption \u00b7 amber = hyped \u00b7 teal = workhorse \u00b7 + = more attention than usage",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
                       "color": "#6B6D7A"
                     }
                   }
-                ]
+                ],
+                "horizontalAlignment": "right"
               }
             ]
           }
@@ -86,6 +87,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   }
 }

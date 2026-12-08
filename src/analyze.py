@@ -14,7 +14,7 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SQL = ROOT / "sql" / "01_adoption_metrics.sql"
 PROCESSED = ROOT / "data" / "processed"
-DASH = ROOT / "dashboard" / "data.js"
+DASH = ROOT / "powerbi" / "data.js"  # scored dataset consumed by powerbi/build_dashboard.py
 
 
 def to_records(df: pd.DataFrame) -> list[dict]:

@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 446,
-    "z": 2000,
+    "z": 1000,
     "height": 58,
     "width": 1232,
-    "tabOrder": 2000
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -36,7 +36,7 @@
                     }
                   },
                   {
-                    "value": " — the install base is real, but upgrades and security fixes may not be. Release counts are not quality: daily releases can also mean instability.",
+                    "value": " \u2014 the install base is real, but upgrades and security fixes may not be. Release counts are not quality: daily releases can also mean instability.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -180,6 +180,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   }
 }

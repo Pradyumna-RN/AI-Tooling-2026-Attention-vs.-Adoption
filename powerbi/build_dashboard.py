@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Rebuild the Power BI report (PBIP) so it mirrors dashboard/index.html (the JS dashboard),
-split across two pages, with a modern/popping theme.
+Rebuild the Power BI report (PBIP): two pages, modern/popping theme.
+(Power BI is now the canonical dashboard; the former JS dashboard was removed.)
 
     Page 1 "Overview"  : header + 5 KPI cards
                          -> Attention-adoption gap (top 10) + installs by category + insight
@@ -17,8 +17,8 @@ Then open AI-Tooling-2026/AI-Tooling-2026.pbip in Power BI Desktop and hit Refre
 parameter query in expressions.tmdl -- point it at that folder if you move the project).
 
 What this script does:
-  1. Regenerates the CSVs in AI-Tooling-2026/data from ../dashboard/data.js (single source of truth,
-     so the Power BI numbers can never drift from the JS dashboard).
+  1. Regenerates the CSVs in AI-Tooling-2026/data from data.js in this folder
+     (the scored dataset exported by src/analyze.py; single source of truth).
   2. Adds log10 measures to the Libraries table in the semantic model (native scatter axes are
      linear; the JS map is log-log, so we chart log10 installs / log10 stars).
   3. Writes a custom report theme (AIToolingPop.json) based on the bundled Fluent theme,
@@ -41,14 +41,14 @@ PROJECT = HERE.parent
 PBIP = HERE / "AI-Tooling-2026"
 REPORT_DEF = PBIP / "AI-Tooling-2026.Report" / "definition"
 MODEL_DEF = PBIP / "AI-Tooling-2026.SemanticModel" / "definition"
-DATA_JS = PROJECT / "dashboard" / "data.js"
+DATA_JS = HERE / "data.js"
 DATA_DIR = PBIP / "data"
 
 PAGE_W, PAGE_H = 1280, 900
 MARGIN = 24
 CONTENT_W = PAGE_W - 2 * MARGIN  # 1232
 
-# ---- palette (from dashboard/index.html) -----------------------------------
+# ---- palette (from the original JS dashboard) ------------------------------
 INK = "#17123B"        # deep indigo ink (JS --ink darkened for punch)
 INDIGO = "#4F46E5"
 INDIGO_PALE = "#C7C5F5"
@@ -362,7 +362,7 @@ def series_fill(entity, prop, hex_color):
 
 
 # ----------------------------------------------------------------------------
-# 1. Regenerate CSVs from dashboard/data.js
+# 1. Regenerate CSVs from powerbi/data.js
 # ----------------------------------------------------------------------------
 
 def load_js_data():
@@ -940,7 +940,7 @@ def main():
     for vf in REPORT_DEF.rglob("visual.json"):
         json.loads(vf.read_text(encoding="utf-8"))
         count += 1
-    print(f"OK: rebuilt 2 pages, {count} visuals, theme + CSVs regenerated from dashboard/data.js")
+    print(f"OK: rebuilt 2 pages, {count} visuals, theme + CSVs regenerated from data.js")
     print("Open AI-Tooling-2026.pbip in Power BI Desktop and hit Refresh.")
 
 

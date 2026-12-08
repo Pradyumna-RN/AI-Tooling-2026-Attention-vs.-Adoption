@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "slicerCat",
   "position": {
-    "x": 967.79656503794445,
-    "y": 12.270003994141927,
-    "z": 14000,
-    "height": 70.552522966316076,
-    "width": 283.74384236453204,
-    "tabOrder": 14000
+    "x": 972,
+    "y": 20,
+    "z": 2000,
+    "height": 56,
+    "width": 284,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "slicer",
@@ -38,32 +38,14 @@
       "data": [
         {
           "properties": {
-            "mode": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Dropdown'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "header": [
-        {
-          "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
           }
-        }
-      ],
-      "general": [
-        {
-          "properties": {}
         }
       ]
     },

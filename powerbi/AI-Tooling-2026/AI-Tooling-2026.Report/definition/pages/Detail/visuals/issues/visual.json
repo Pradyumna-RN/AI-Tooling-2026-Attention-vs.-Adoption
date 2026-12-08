@@ -4,10 +4,10 @@
   "position": {
     "x": 652,
     "y": 104,
-    "z": 3000,
+    "z": 1000,
     "height": 334,
     "width": 604,
-    "tabOrder": 3000
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -236,6 +236,17 @@
                 }
               }
             },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6B6D7A'"
+                    }
+                  }
+                }
+              }
+            },
             "labelColor": {
               "solid": {
                 "color": {
@@ -289,6 +300,17 @@
               "expr": {
                 "Literal": {
                   "Value": "9.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6B6D7A'"
+                    }
+                  }
                 }
               }
             },
@@ -346,7 +368,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Open issues per 1,000 stars — amber = over 100'"
+                  "Value": "'Open issues per 1,000 stars \u2014 amber = over 100'"
                 }
               }
             },

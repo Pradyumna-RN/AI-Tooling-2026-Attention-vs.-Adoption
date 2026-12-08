@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 832,
-    "z": 5000,
+    "z": 1000,
     "height": 58,
     "width": 1232,
-    "tabOrder": 5000
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -28,7 +28,7 @@
                     }
                   },
                   {
-                    "value": " (174.2M installs, 150k stars). LlamaIndex has 53k stars but 1.7M installs — roughly 105× fewer. AutoGen sits furthest into “hyped” with ",
+                    "value": " (174.2M installs, 150k stars). LlamaIndex has 53k stars but 1.7M installs \u2014 roughly 105\u00d7 fewer. AutoGen sits furthest into \u201chyped\u201d with ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -45,7 +45,7 @@
                     }
                   },
                   {
-                    "value": ". Excluded from install rankings: n8n (213k★), Dify (163k★), OpenHands (95k★) — Docker platforms.",
+                    "value": ". Excluded from install rankings: n8n (213k\u2605), Dify (163k\u2605), OpenHands (95k\u2605) \u2014 Docker platforms.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -189,6 +189,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   }
 }

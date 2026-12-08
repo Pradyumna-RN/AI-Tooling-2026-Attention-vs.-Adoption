@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "slicerQuad",
   "position": {
-    "x": 1015.3428305152444,
-    "y": 12.270003994141927,
-    "z": 8000,
-    "height": 70.552522966316076,
-    "width": 240.79882838503531,
-    "tabOrder": 8000
+    "x": 1016,
+    "y": 20,
+    "z": 2000,
+    "height": 56,
+    "width": 240,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "slicer",
@@ -38,23 +38,10 @@
       "data": [
         {
           "properties": {
-            "mode": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Dropdown'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "header": [
-        {
-          "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }

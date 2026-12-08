@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 104,
-    "z": 5000,
+    "z": 1000,
     "height": 334,
     "width": 604,
-    "tabOrder": 5000
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -207,6 +207,17 @@
                 }
               }
             },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6B6D7A'"
+                    }
+                  }
+                }
+              }
+            },
             "labelColor": {
               "solid": {
                 "color": {
@@ -260,6 +271,17 @@
               "expr": {
                 "Literal": {
                   "Value": "9.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6B6D7A'"
+                    }
+                  }
                 }
               }
             },
@@ -317,7 +339,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Adoption vs. hype score — top 10 by adoption'"
+                  "Value": "'Adoption vs. hype score \u2014 top 10 by adoption'"
                 }
               }
             },

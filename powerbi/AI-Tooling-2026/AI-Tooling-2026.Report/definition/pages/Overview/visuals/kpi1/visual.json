@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 104,
-    "z": 6000,
+    "z": 1000,
     "height": 88,
     "width": 236,
-    "tabOrder": 6000
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "card",
@@ -149,7 +149,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'21 libraries · 3 platforms'"
+                  "Value": "'21 libraries \u00b7 3 platforms'"
                 }
               }
             },

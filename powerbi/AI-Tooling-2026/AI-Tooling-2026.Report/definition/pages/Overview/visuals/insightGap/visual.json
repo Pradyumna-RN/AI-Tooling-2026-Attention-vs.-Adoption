@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 546,
-    "z": 4000,
+    "z": 1000,
     "height": 62,
     "width": 1232,
-    "tabOrder": 4000
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -62,7 +62,7 @@
                     }
                   },
                   {
-                    "value": " — used far more than it is discussed.",
+                    "value": " \u2014 used far more than it is discussed.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -206,6 +206,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   }
 }

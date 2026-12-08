@@ -4,10 +4,10 @@
   "position": {
     "x": 1016,
     "y": 104,
-    "z": 10000,
+    "z": 1000,
     "height": 88,
     "width": 236,
-    "tabOrder": 10000
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "card",
@@ -291,19 +291,6 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "visualHeader": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }

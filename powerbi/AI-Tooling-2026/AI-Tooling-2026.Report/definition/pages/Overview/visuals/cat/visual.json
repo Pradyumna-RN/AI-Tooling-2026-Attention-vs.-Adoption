@@ -185,6 +185,17 @@
                 }
               }
             },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6B6D7A'"
+                    }
+                  }
+                }
+              }
+            },
             "labelColor": {
               "solid": {
                 "color": {
@@ -241,6 +252,17 @@
                 }
               }
             },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6B6D7A'"
+                    }
+                  }
+                }
+              }
+            },
             "labelColor": {
               "solid": {
                 "color": {
@@ -260,6 +282,13 @@
               }
             },
             "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "displayUnits": {
               "expr": {
                 "Literal": {
                   "Value": "1000000D"
@@ -361,7 +390,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sum of npm + PyPI downloads · last 30 days · libraries only'"
+                  "Value": "'Sum of npm + PyPI downloads \u00b7 last 30 days \u00b7 libraries only'"
                 }
               }
             },

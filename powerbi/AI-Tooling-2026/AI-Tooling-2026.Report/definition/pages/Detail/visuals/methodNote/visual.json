@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 824,
-    "z": 4000,
+    "z": 1000,
     "height": 68,
     "width": 1232,
-    "tabOrder": 4000
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Method & caveats — ",
+                    "value": "Method & caveats \u2014 ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8pt",
@@ -28,7 +28,7 @@
                     }
                   },
                   {
-                    "value": "Method: GitHub stars, open issues, age, last push and releases from the GitHub REST API; npm installs from the npm registry; PyPI installs from pypistats.org. Adoption = 45% installs, 25% installs/star, 15% releases (12m), 15% freshness (percentile-weighted). Hype = 60% star velocity + 40% stars.\nCaveats: downloads include CI and mirrors — they overstate human use for some tools, understate it for others. Stars are gameable. Single Dec 2026 snapshot: stock, not growth. Docker platforms (Dify, n8n, OpenHands) excluded from install ranking.",
+                    "value": "Method: GitHub stars, open issues, age, last push and releases from the GitHub REST API; npm installs from the npm registry; PyPI installs from pypistats.org. Adoption = 45% installs, 25% installs/star, 15% releases (12m), 15% freshness (percentile-weighted). Hype = 60% star velocity + 40% stars.\nCaveats: downloads include CI and mirrors \u2014 they overstate human use for some tools, understate it for others. Stars are gameable. Single Dec 2026 snapshot: stock, not growth. Docker platforms (Dify, n8n, OpenHands) excluded from install ranking.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8pt",
@@ -95,6 +95,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   }
 }
