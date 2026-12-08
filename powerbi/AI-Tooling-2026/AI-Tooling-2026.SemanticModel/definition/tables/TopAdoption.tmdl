@@ -1,11 +1,11 @@
 table TopAdoption
 	lineageTag: d24b5067-d438-533e-9cf6-c031788d7189
 
-	measure 'Adoption' = SUM(TopAdoption[AdoptionScore])
+	measure Adoption = SUM(TopAdoption[AdoptionScore])
 		formatString: 0.0
 		lineageTag: ac45d724-7cf9-5e7c-a67b-6c500129ca89
 
-	measure 'Hype' = SUM(TopAdoption[HypeScore])
+	measure Hype = SUM(TopAdoption[HypeScore])
 		formatString: 0.0
 		lineageTag: 7cadce07-07ad-5c6d-ba90-5dd1ac22d81c
 
@@ -17,15 +17,15 @@ table TopAdoption
 
 	column AdoptionScore
 		dataType: double
-		lineageTag: b05aea4c-ff50-5306-b9c5-270bbb8dcb3a
 		formatString: 0.0
+		lineageTag: b05aea4c-ff50-5306-b9c5-270bbb8dcb3a
 		summarizeBy: sum
 		sourceColumn: AdoptionScore
 
 	column HypeScore
 		dataType: double
-		lineageTag: c913fbbe-6035-5980-ab14-a318de5ea235
 		formatString: 0.0
+		lineageTag: c913fbbe-6035-5980-ab14-a318de5ea235
 		summarizeBy: sum
 		sourceColumn: HypeScore
 
@@ -38,3 +38,4 @@ table TopAdoption
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Tool", type text}, {"AdoptionScore", type number}, {"HypeScore", type number}})
 				in
 				    Typed
+

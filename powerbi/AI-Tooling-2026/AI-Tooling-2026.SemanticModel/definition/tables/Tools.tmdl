@@ -6,11 +6,11 @@ table Tools
 		lineageTag: b21d26f3-02bf-5827-8956-60b0dd53acef
 
 	measure 'Total Installs' = SUM(Tools[MonthlyInstalls])
-		formatString: 0.00,,,"bn"
+		formatString: 0.00
 		lineageTag: 7a0da832-7982-5e45-b799-2371518f2f3a
 
 	measure 'Total Stars' = SUM(Tools[Stars])
-		formatString: 0.00,,"M"
+		formatString: 0.00
 		lineageTag: 580c5821-8cf1-50f4-8c71-2471d02810e4
 
 	measure 'Top2 Share' = DIVIDE(SUMX(TOPN(2, Tools, Tools[MonthlyInstalls], DESC), Tools[MonthlyInstalls]), [Total Installs])
@@ -41,64 +41,64 @@ table Tools
 
 	column Stars
 		dataType: int64
-		lineageTag: 64af1a81-9bb3-508d-a50e-20af8db4825e
 		formatString: #,0
+		lineageTag: 64af1a81-9bb3-508d-a50e-20af8db4825e
 		summarizeBy: sum
 		sourceColumn: Stars
 
 	column MonthlyInstalls
 		dataType: int64
-		lineageTag: 909671f4-7d03-5770-abb5-c09d02953dcf
 		formatString: #,0
+		lineageTag: 909671f4-7d03-5770-abb5-c09d02953dcf
 		summarizeBy: sum
 		sourceColumn: MonthlyInstalls
 
 	column InstallsPerStar
 		dataType: double
-		lineageTag: cf1ae139-adf7-56b4-80f2-57f12dbcc3c7
 		formatString: #,0
+		lineageTag: cf1ae139-adf7-56b4-80f2-57f12dbcc3c7
 		summarizeBy: sum
 		sourceColumn: InstallsPerStar
 
 	column Releases12m
 		dataType: int64
-		lineageTag: 13ebb3af-e067-5541-bd7b-e462924dc868
 		formatString: #,0
+		lineageTag: 13ebb3af-e067-5541-bd7b-e462924dc868
 		summarizeBy: sum
 		sourceColumn: Releases12m
 
 	column DaysSincePush
 		dataType: int64
-		lineageTag: 8f36a673-db78-5131-978e-22b84dc40d14
 		formatString: #,0
+		lineageTag: 8f36a673-db78-5131-978e-22b84dc40d14
 		summarizeBy: sum
 		sourceColumn: DaysSincePush
 
 	column OpenIssuesPer1k
 		dataType: double
-		lineageTag: a8f7f4e7-68c8-52d8-b60e-ff571146df7b
 		formatString: 0.0
+		lineageTag: a8f7f4e7-68c8-52d8-b60e-ff571146df7b
 		summarizeBy: sum
 		sourceColumn: OpenIssuesPer1k
 
 	column AdoptionScore
 		dataType: double
-		lineageTag: 2b6bf155-b8a6-5bd6-a7b6-bb95bbe0df56
 		formatString: 0.0
+		lineageTag: 2b6bf155-b8a6-5bd6-a7b6-bb95bbe0df56
 		summarizeBy: sum
 		sourceColumn: AdoptionScore
 
 	column HypeScore
 		dataType: double
-		lineageTag: 70fc2e1c-308b-543a-9fa5-4fe0bd435632
 		formatString: 0.0
+		lineageTag: 70fc2e1c-308b-543a-9fa5-4fe0bd435632
 		summarizeBy: sum
 		sourceColumn: HypeScore
 
 	column HypeGap
 		dataType: double
-		lineageTag: 4f6d6c9e-dd3f-58b9-b5da-53004305f060
 		formatString: +0.0;-0.0;0.0
+		lineageTag: 4f6d6c9e-dd3f-58b9-b5da-53004305f060
 		summarizeBy: sum
 		sourceColumn: HypeGap
 
@@ -110,15 +110,15 @@ table Tools
 
 	column HasPackage
 		dataType: int64
-		lineageTag: 48f7eb06-f7fe-53a5-bd04-eecc97784168
 		formatString: #,0
+		lineageTag: 48f7eb06-f7fe-53a5-bd04-eecc97784168
 		summarizeBy: sum
 		sourceColumn: HasPackage
 
 	column AgeYears
 		dataType: double
-		lineageTag: ee0ec0b8-8ad4-550f-aa9e-9602ad8b312b
 		formatString: 0.0
+		lineageTag: ee0ec0b8-8ad4-550f-aa9e-9602ad8b312b
 		summarizeBy: sum
 		sourceColumn: AgeYears
 
@@ -131,3 +131,4 @@ table Tools
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Tool", type text}, {"Category", type text}, {"Repo", type text}, {"Stars", Int64.Type}, {"MonthlyInstalls", Int64.Type}, {"InstallsPerStar", type number}, {"Releases12m", Int64.Type}, {"DaysSincePush", Int64.Type}, {"OpenIssuesPer1k", type number}, {"AdoptionScore", type number}, {"HypeScore", type number}, {"HypeGap", type number}, {"Quadrant", type text}, {"HasPackage", Int64.Type}, {"AgeYears", type number}})
 				in
 				    Typed
+

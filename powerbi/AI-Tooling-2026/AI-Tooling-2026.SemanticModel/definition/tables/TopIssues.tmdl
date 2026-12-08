@@ -13,8 +13,8 @@ table TopIssues
 
 	column OpenIssuesPer1k
 		dataType: double
-		lineageTag: 89893076-1612-56b5-8f58-741d36eecbd8
 		formatString: 0.0
+		lineageTag: 89893076-1612-56b5-8f58-741d36eecbd8
 		summarizeBy: sum
 		sourceColumn: OpenIssuesPer1k
 
@@ -27,3 +27,4 @@ table TopIssues
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Tool", type text}, {"OpenIssuesPer1k", type number}})
 				in
 				    Typed
+

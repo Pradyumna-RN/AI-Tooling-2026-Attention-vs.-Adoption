@@ -17,22 +17,22 @@ table Quadrants
 
 	column Tools
 		dataType: int64
-		lineageTag: 1c225698-7baa-5475-84c7-e726785f1561
 		formatString: #,0
+		lineageTag: 1c225698-7baa-5475-84c7-e726785f1561
 		summarizeBy: sum
 		sourceColumn: Tools
 
 	column Installs
 		dataType: int64
-		lineageTag: 9a289bdb-0c2b-5060-aa81-e8b945dfa235
 		formatString: #,0
+		lineageTag: 9a289bdb-0c2b-5060-aa81-e8b945dfa235
 		summarizeBy: sum
 		sourceColumn: Installs
 
 	column Stars
 		dataType: int64
-		lineageTag: a6ff9de3-d376-5b47-9ed6-d75bad655672
 		formatString: #,0
+		lineageTag: a6ff9de3-d376-5b47-9ed6-d75bad655672
 		summarizeBy: sum
 		sourceColumn: Stars
 
@@ -45,3 +45,4 @@ table Quadrants
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Quadrant", type text}, {"Tools", Int64.Type}, {"Installs", Int64.Type}, {"Stars", Int64.Type}})
 				in
 				    Typed
+

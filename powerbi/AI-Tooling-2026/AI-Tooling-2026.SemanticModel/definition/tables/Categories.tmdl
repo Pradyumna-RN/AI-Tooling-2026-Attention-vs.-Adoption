@@ -6,7 +6,7 @@ table Categories
 		lineageTag: f92d76ba-5172-53a7-bff8-de6bacf26de4
 
 	measure 'Category Installs' = SUM(Categories[Installs])
-		formatString: 0.00,,"M"
+		formatString: #,0
 		lineageTag: 7604ca0b-2088-56f5-9a1a-48b076593351
 
 	measure 'Category Stars' = SUM(Categories[Stars])
@@ -21,22 +21,22 @@ table Categories
 
 	column Tools
 		dataType: int64
-		lineageTag: 9f8306b4-bb5a-5270-985c-52f82be810e4
 		formatString: #,0
+		lineageTag: 9f8306b4-bb5a-5270-985c-52f82be810e4
 		summarizeBy: sum
 		sourceColumn: Tools
 
 	column Installs
 		dataType: int64
-		lineageTag: f774c1a2-d538-5a1d-a8ed-e841a61bfbce
 		formatString: #,0
+		lineageTag: f774c1a2-d538-5a1d-a8ed-e841a61bfbce
 		summarizeBy: sum
 		sourceColumn: Installs
 
 	column Stars
 		dataType: int64
-		lineageTag: 63e83bee-bfe6-5384-aef4-8e2b5cbd2d99
 		formatString: #,0
+		lineageTag: 63e83bee-bfe6-5384-aef4-8e2b5cbd2d99
 		summarizeBy: sum
 		sourceColumn: Stars
 
@@ -49,3 +49,4 @@ table Categories
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Category", type text}, {"Tools", Int64.Type}, {"Installs", Int64.Type}, {"Stars", Int64.Type}})
 				in
 				    Typed
+

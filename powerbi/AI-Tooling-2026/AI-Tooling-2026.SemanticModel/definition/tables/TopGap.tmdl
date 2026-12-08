@@ -13,8 +13,8 @@ table TopGap
 
 	column HypeGap
 		dataType: double
-		lineageTag: aa043361-0d49-5d80-b337-41df1b3c6334
 		formatString: +0.0;-0.0;0.0
+		lineageTag: aa043361-0d49-5d80-b337-41df1b3c6334
 		summarizeBy: sum
 		sourceColumn: HypeGap
 
@@ -27,3 +27,4 @@ table TopGap
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Tool", type text}, {"HypeGap", type number}})
 				in
 				    Typed
+

@@ -1,7 +1,7 @@
 table Libraries
 	lineageTag: 41d2c8c6-886a-5a4b-a72d-7afb942c5700
 
-	measure 'Installs' = SUM(Libraries[MonthlyInstalls])
+	measure Installs = SUM(Libraries[MonthlyInstalls])
 		formatString: 0.00,,"M"
 		lineageTag: c1c855e9-b183-572e-8da4-b16e52f6fc40
 
@@ -9,9 +9,17 @@ table Libraries
 		formatString: #,0
 		lineageTag: 59b630c1-2f8e-5c55-ab1f-f507746f4656
 
-	measure 'Releases' = SUM(Libraries[Releases12m])
+	measure Releases = SUM(Libraries[Releases12m])
 		formatString: #,0
 		lineageTag: fd4c5b67-39c3-5b8e-882e-5c8894a9fb2c
+
+	measure 'Installs (log10)' = IF(SUM(Libraries[MonthlyInstalls]) > 0, LOG10(SUM(Libraries[MonthlyInstalls])))
+		formatString: 0.0
+		lineageTag: a07deab2-2627-5f2b-b90d-902145f57f9a
+
+	measure 'Stars (log10)' = IF(SUM(Libraries[Stars]) > 0, LOG10(SUM(Libraries[Stars])))
+		formatString: 0.0
+		lineageTag: 3da15117-2994-5a08-aed8-57ffa4314f9d
 
 	column Tool
 		dataType: string
@@ -27,36 +35,36 @@ table Libraries
 
 	column MonthlyInstalls
 		dataType: int64
-		lineageTag: 27cb2099-19a3-5a95-a37d-f28f7ce98f86
 		formatString: #,0
+		lineageTag: 27cb2099-19a3-5a95-a37d-f28f7ce98f86
 		summarizeBy: sum
 		sourceColumn: MonthlyInstalls
 
 	column Stars
 		dataType: int64
-		lineageTag: 7fe8d6a7-8a86-544f-975c-3045e1649f27
 		formatString: #,0
+		lineageTag: 7fe8d6a7-8a86-544f-975c-3045e1649f27
 		summarizeBy: sum
 		sourceColumn: Stars
 
 	column Releases12m
 		dataType: int64
-		lineageTag: 25b97850-e708-5cf9-80e3-ecb4b49bed4c
 		formatString: #,0
+		lineageTag: 25b97850-e708-5cf9-80e3-ecb4b49bed4c
 		summarizeBy: sum
 		sourceColumn: Releases12m
 
 	column AdoptionScore
 		dataType: double
-		lineageTag: 454b3c0f-bb04-53a3-af06-9ba82887d148
 		formatString: 0.0
+		lineageTag: 454b3c0f-bb04-53a3-af06-9ba82887d148
 		summarizeBy: sum
 		sourceColumn: AdoptionScore
 
 	column HypeGap
 		dataType: double
-		lineageTag: 6b69afa3-24e1-5c0a-9516-a1fe3265bb48
 		formatString: +0.0;-0.0;0.0
+		lineageTag: 6b69afa3-24e1-5c0a-9516-a1fe3265bb48
 		summarizeBy: sum
 		sourceColumn: HypeGap
 
@@ -69,3 +77,4 @@ table Libraries
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Tool", type text}, {"Category", type text}, {"MonthlyInstalls", Int64.Type}, {"Stars", Int64.Type}, {"Releases12m", Int64.Type}, {"AdoptionScore", type number}, {"HypeGap", type number}})
 				in
 				    Typed
+
