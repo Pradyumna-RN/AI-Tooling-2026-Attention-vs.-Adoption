@@ -1,5 +1,5 @@
 """
-analyze.py — build the adoption view, compute quadrants, export dashboard data.
+analyze.py — build the adoption view, compute quadrants, export the scored dataset.
 
 Run:  python src/analyze.py
 """
@@ -14,7 +14,7 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SQL = ROOT / "sql" / "01_adoption_metrics.sql"
 PROCESSED = ROOT / "data" / "processed"
-DASH = ROOT / "powerbi" / "data.js"  # scored dataset consumed by powerbi/build_dashboard.py
+DASH = ROOT / "powerbi" / "data.json"  # scored dataset consumed by powerbi/build_dashboard.py
 
 
 def to_records(df: pd.DataFrame) -> list[dict]:
@@ -81,7 +81,7 @@ def main() -> None:
         "medians": {"downloads": float(med_dl), "stars": float(med_stars)},
     }
     DASH.parent.mkdir(parents=True, exist_ok=True)
-    DASH.write_text("window.DATA = " + json.dumps(payload, indent=2) + ";\n", encoding="utf-8")
+    DASH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
     print(f"{len(df)} tools | {summary['libraries']} libraries, {summary['platforms']} platforms")
     print(f"combined monthly downloads: {summary['combined_monthly_downloads']/1e6:,.0f}M")
@@ -89,7 +89,7 @@ def main() -> None:
     cols = ["name", "category", "monthly_downloads", "stars", "downloads_per_star",
             "releases_12m", "days_since_push", "adoption_score", "hype_score", "hype_gap", "quadrant"]
     print(df[cols].to_string(index=False))
-    print(f"\ndashboard data -> {DASH}")
+    print(f"\nscored dataset -> {DASH}")
 
 
 if __name__ == "__main__":

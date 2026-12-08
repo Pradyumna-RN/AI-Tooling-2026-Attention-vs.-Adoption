@@ -17,7 +17,7 @@ Then open AI-Tooling-2026/AI-Tooling-2026.pbip in Power BI Desktop and hit Refre
 parameter query in expressions.tmdl -- point it at that folder if you move the project).
 
 What this script does:
-  1. Regenerates the CSVs in AI-Tooling-2026/data from data.js in this folder
+  1. Regenerates the CSVs in AI-Tooling-2026/data from data.json in this folder
      (the scored dataset exported by src/analyze.py; single source of truth).
   2. Adds log10 measures to the Libraries table in the semantic model (native scatter axes are
      linear; the JS map is log-log, so we chart log10 installs / log10 stars).
@@ -41,7 +41,7 @@ PROJECT = HERE.parent
 PBIP = HERE / "AI-Tooling-2026"
 REPORT_DEF = PBIP / "AI-Tooling-2026.Report" / "definition"
 MODEL_DEF = PBIP / "AI-Tooling-2026.SemanticModel" / "definition"
-DATA_JS = HERE / "data.js"
+DATA_JSON = HERE / "data.json"
 DATA_DIR = PBIP / "data"
 
 PAGE_W, PAGE_H = 1280, 900
@@ -362,12 +362,14 @@ def series_fill(entity, prop, hex_color):
 
 
 # ----------------------------------------------------------------------------
-# 1. Regenerate CSVs from powerbi/data.js
+# 1. Regenerate CSVs from powerbi/data.json
 # ----------------------------------------------------------------------------
 
-def load_js_data():
-    text = DATA_JS.read_text(encoding="utf-8")
-    text = text.split("=", 1)[1].strip().rstrip(";")
+def load_dataset():
+    text = DATA_JSON.read_text(encoding="utf-8")
+    if text.lstrip().startswith("window.DATA"):
+        # Legacy format from the former JS dashboard (window.DATA = {...};)
+        text = text.split("=", 1)[1].strip().rstrip(";")
     return json.loads(text)
 
 
@@ -909,7 +911,7 @@ def write_page(page_folder, page_display, visuals):
 
 
 def main():
-    D = load_js_data()
+    D = load_dataset()
     regenerate_csvs(D)
     patch_libraries_tmdl()
     patch_categories_tmdl()
@@ -940,7 +942,7 @@ def main():
     for vf in REPORT_DEF.rglob("visual.json"):
         json.loads(vf.read_text(encoding="utf-8"))
         count += 1
-    print(f"OK: rebuilt 2 pages, {count} visuals, theme + CSVs regenerated from data.js")
+    print(f"OK: rebuilt 2 pages, {count} visuals, theme + CSVs regenerated from data.json")
     print("Open AI-Tooling-2026.pbip in Power BI Desktop and hit Refresh.")
 
 

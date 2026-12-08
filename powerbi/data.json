@@ -1,4 +1,4 @@
-window.DATA = {
+{
   "generated_at": "2026-12-07",
   "source": "GitHub REST API \u00b7 npm registry \u00b7 pypistats.org",
   "summary": {
@@ -570,4 +570,4 @@ window.DATA = {
     "downloads": 6490343.0,
     "stars": 35915.0
   }
-};
+}
