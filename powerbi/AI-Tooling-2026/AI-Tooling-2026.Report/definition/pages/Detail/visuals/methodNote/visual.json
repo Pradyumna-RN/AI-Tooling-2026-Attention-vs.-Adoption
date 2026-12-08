@@ -3,9 +3,9 @@
   "name": "methodNote",
   "position": {
     "x": 24,
-    "y": 824,
+    "y": 800,
     "z": 1000,
-    "height": 68,
+    "height": 92,
     "width": 1232,
     "tabOrder": 1000
   },
@@ -22,16 +22,16 @@
                     "value": "Method & caveats \u2014 ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "7.5pt",
+                      "fontSize": "7pt",
                       "fontWeight": "bold",
                       "color": "#17123B"
                     }
                   },
                   {
-                    "value": "Method: GitHub stars, open issues (excl. PRs), age, last push and releases (paginated to the 12-month cutoff) from the GitHub REST API; npm installs from the npm registry; PyPI installs from pypistats.org. Adoption = downloads only (64% installs, 36% installs/star, percentile-weighted, libraries only). Hype = 60% star velocity + 40% stars (all tools). Maintenance is shown separately, not scored.\nCaveats: downloads include CI, mirrors and transitive dependency installs (inflating e.g. OpenAI SDK), so they overstate deliberate use for some; Ollama is mostly installed outside npm/PyPI, so it is undercounted like the platforms. Stars are gameable. Vercel AI SDK release count is a floor (GitHub 10k pagination cap); pgvector publishes tags, not Releases \u2014 its count is missing, not zero. Single Dec 2026 snapshot: stock, not growth.",
+                    "value": "Method: GitHub stars, open issues (excl. PRs), age, last push and releases (paginated to the 12-month cutoff) from GitHub REST API, npm registry and pypistats.org. Adoption = monthly installs percentile only (libraries only; installs-per-star dropped so stars don't build the gap into the formula). Hype = 60% star velocity + 40% stars (all tools).\nCaveats: downloads include CI, mirrors and transitive dependency installs (inflating e.g. OpenAI SDK), so they overstate deliberate use for some; Ollama is mostly installed outside npm/PyPI, so it is undercounted like the platforms. Stars are gameable. Vercel count is a floor (10k cap); pgvector's is missing, not zero. Dec 2026 snapshot: stock, not growth.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "7.5pt",
+                      "fontSize": "7pt",
                       "color": "#6B6D7A"
                     }
                   }

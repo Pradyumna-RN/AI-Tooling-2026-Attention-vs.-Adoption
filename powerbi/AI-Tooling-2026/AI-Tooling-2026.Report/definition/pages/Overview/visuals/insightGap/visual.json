@@ -3,9 +3,9 @@
   "name": "insightGap",
   "position": {
     "x": 24,
-    "y": 546,
+    "y": 532,
     "z": 1000,
-    "height": 62,
+    "height": 60,
     "width": 1232,
     "tabOrder": 1000
   },
@@ -36,7 +36,7 @@
                     }
                   },
                   {
-                    "value": "AutoGen (+63.8)",
+                    "value": "AutoGen (+62.0)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",

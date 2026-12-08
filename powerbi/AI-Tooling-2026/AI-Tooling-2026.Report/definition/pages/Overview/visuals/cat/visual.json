@@ -3,9 +3,9 @@
   "name": "cat",
   "position": {
     "x": 776,
-    "y": 234,
+    "y": 224,
     "z": 1000,
-    "height": 304,
+    "height": 300,
     "width": 480,
     "tabOrder": 1000
   },

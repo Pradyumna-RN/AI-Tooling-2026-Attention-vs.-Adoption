@@ -1,25 +1,25 @@
 Tool,Category,Repo,Stars,MonthlyInstalls,InstallsPerStar,Releases12m,DaysSincePush,OpenIssuesPer1k,AdoptionScore,HypeScore,HypeGap,Quadrant,HasPackage,AgeYears
 OpenAI SDK,Model SDK,openai/openai-python,32322,655836394,20291.0,129,0,1.0,100.0,23.5,-76.5,Workhorses,1,6.1
 Vercel AI SDK,Model SDK,vercel/ai,28438,193855018,6817.0,10000,0,21.7,95.0,36.5,-58.5,Workhorses,1,3.5
-LangChain,Agent framework,langchain-ai/langchain,150515,175720206,1167.0,365,0,4.4,86.4,87.0,0.6,Leaders,1,4.1
+LangChain,Agent framework,langchain-ai/langchain,150515,175720206,1167.0,365,0,4.4,90.0,87.0,-3.0,Leaders,1,4.1
 LangGraph,Agent framework,langchain-ai/langgraph,45989,61595394,1339.0,176,0,8.4,85.0,57.4,-27.6,Leaders,1,3.3
-pgvector,Vector store,pgvector/pgvector,23961,43889956,1832.0,,0,0.3,83.6,12.2,-71.4,Workhorses,1,5.6
+pgvector,Vector store,pgvector/pgvector,23961,43889956,1832.0,,0,0.3,80.0,12.2,-67.8,Workhorses,1,5.6
 Langfuse,Observability,langfuse/langfuse,38352,41106674,1072.0,241,0,9.6,75.0,50.4,-24.6,Leaders,1,3.6
-Qdrant,Vector store,qdrant/qdrant,35928,17093220,476.0,14,0,14.2,66.8,27.8,-39.0,Leaders,1,6.5
-Ollama,Inference,ollama/ollama,189566,17197637,91.0,117,0,14.5,59.3,95.7,36.4,Leaders,1,3.4
-Chroma,Vector store,chroma-core/chroma,29850,8725388,292.0,22,3,13.1,58.2,32.2,-26.0,Workhorses,1,4.2
-Pydantic AI,Agent framework,pydantic/pydantic-ai,21597,6623687,307.0,194,0,83.4,53.6,33.9,-19.7,Workhorses,1,2.5
-Weaviate,Vector store,weaviate/weaviate,16988,5658431,333.0,171,0,30.8,52.1,1.7,-50.4,Niche,1,10.7
-Browser Use,Agent framework,browser-use/browser-use,123018,8235164,67.0,59,1,1.4,46.1,93.0,46.9,Leaders,1,2.1
-promptfoo,Evaluation,promptfoo/promptfoo,28131,4988337,177.0,68,0,7.1,43.6,32.2,-11.4,Niche,1,3.6
-DeepEval,Evaluation,confident-ai/deepeval,19962,3353063,168.0,11,3,18.3,38.6,16.5,-22.1,Niche,1,3.3
-Milvus,Vector store,milvus-io/milvus,46832,3220715,69.0,40,0,23.5,31.8,38.3,6.5,Hyped,1,7.2
+Ollama,Inference,ollama/ollama,189566,17197637,91.0,117,0,14.5,70.0,95.7,25.7,Leaders,1,3.4
+Qdrant,Vector store,qdrant/qdrant,35928,17093220,476.0,14,0,14.2,65.0,27.8,-37.2,Leaders,1,6.5
+Chroma,Vector store,chroma-core/chroma,29850,8725388,292.0,22,3,13.1,60.0,32.2,-27.8,Workhorses,1,4.2
+Browser Use,Agent framework,browser-use/browser-use,123018,8235164,67.0,59,1,1.4,55.0,93.0,38.0,Leaders,1,2.1
+Pydantic AI,Agent framework,pydantic/pydantic-ai,21597,6623687,307.0,194,0,83.4,50.0,33.9,-16.1,Workhorses,1,2.5
+Weaviate,Vector store,weaviate/weaviate,16988,5658431,333.0,171,0,30.8,45.0,1.7,-43.3,Niche,1,10.7
+promptfoo,Evaluation,promptfoo/promptfoo,28131,4988337,177.0,68,0,7.1,40.0,32.2,-7.8,Niche,1,3.6
+DeepEval,Evaluation,confident-ai/deepeval,19962,3353063,168.0,11,3,18.3,35.0,16.5,-18.5,Niche,1,3.3
+Milvus,Vector store,milvus-io/milvus,46832,3220715,69.0,40,0,23.5,30.0,38.3,8.3,Hyped,1,7.2
+vLLM,Inference,vllm-project/vllm,98459,2849145,29.0,32,0,32.5,25.0,75.7,50.7,Hyped,1,3.8
 CrewAI,Agent framework,crewAIInc/crewAI,61627,2481916,40.0,136,0,7.2,20.0,67.8,47.8,Hyped,1,3.1
-vLLM,Inference,vllm-project/vllm,98459,2849145,29.0,32,0,32.5,19.6,75.7,56.1,Hyped,1,3.8
-Phoenix,Observability,Arize-ai/phoenix,12580,534370,42.0,354,0,87.5,15.4,2.6,-12.8,Niche,1,4.1
 LlamaIndex,RAG framework,run-llama/llama_index,53188,1685362,32.0,14,0,9.2,15.0,58.3,43.3,Hyped,1,4.1
-AutoGen,Agent framework,microsoft/autogen,61977,453877,7.0,0,26,9.2,3.2,67.0,63.8,Hyped,1,3.3
-Semantic Kernel,Agent framework,microsoft/semantic-kernel,28854,363905,13.0,37,0,4.1,1.8,33.0,31.2,Niche,1,3.8
+Phoenix,Observability,Arize-ai/phoenix,12580,534370,42.0,354,0,87.5,10.0,2.6,-7.4,Niche,1,4.1
+AutoGen,Agent framework,microsoft/autogen,61977,453877,7.0,0,26,9.2,5.0,67.0,62.0,Hyped,1,3.3
+Semantic Kernel,Agent framework,microsoft/semantic-kernel,28854,363905,13.0,37,0,4.1,0.0,33.0,33.0,Niche,1,3.8
 OpenHands,Agent platform,All-Hands-AI/OpenHands,95125,237337,,80,0,7.2,,79.1,,Platform (not comparable),0,2.7
 Dify,Agent platform,langgenius/dify,162628,0,,24,0,4.1,,91.3,,Platform (not comparable),0,3.7
 n8n,Agent platform,n8n-io/n8n,213457,487970,,492,0,1.5,,87.0,,Platform (not comparable),0,7.5

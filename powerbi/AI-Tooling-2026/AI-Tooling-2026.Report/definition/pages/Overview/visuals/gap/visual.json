@@ -3,9 +3,9 @@
   "name": "gap",
   "position": {
     "x": 24,
-    "y": 234,
+    "y": 224,
     "z": 1000,
-    "height": 304,
+    "height": 300,
     "width": 740,
     "tabOrder": 1000
   },

@@ -68,6 +68,9 @@ table Libraries
 		summarizeBy: sum
 		sourceColumn: HypeGap
 
+	measure 'Bubble Size' = IF(ISBLANK(SUM(Libraries[Releases12m])), 1, LOG10(SUM(Libraries[Releases12m]) + 1))
+		lineageTag: 645f67dc-1e7d-5a52-82a8-5804bb021ccb
+
 	partition Libraries = m
 		mode: import
 		source =

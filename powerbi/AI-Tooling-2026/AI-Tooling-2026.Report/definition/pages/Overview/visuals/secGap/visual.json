@@ -3,9 +3,9 @@
   "name": "secGap",
   "position": {
     "x": 24,
-    "y": 198,
+    "y": 192,
     "z": 1000,
-    "height": 32,
+    "height": 28,
     "width": 700,
     "tabOrder": 1000
   },

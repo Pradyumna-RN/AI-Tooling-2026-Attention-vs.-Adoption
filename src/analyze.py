@@ -12,6 +12,7 @@ import duckdb
 import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+SNAPSHOT_DATE = "2026-12-08"  # keep in sync with collect.py / the SQL snapshot_date
 SQL = ROOT / "sql" / "01_adoption_metrics.sql"
 PROCESSED = ROOT / "data" / "processed"
 DASH = ROOT / "powerbi" / "data.json"  # scored dataset consumed by powerbi/build_dashboard.py
@@ -74,7 +75,7 @@ def main() -> None:
     }
 
     payload = {
-        "generated_at": pd.Timestamp.now().strftime("%Y-%m-%d"),
+        "generated_at": SNAPSHOT_DATE,
         "source": "GitHub REST API · npm registry · pypistats.org",
         "summary": summary,
         "tools": to_records(df.sort_values("adoption_score", ascending=False)),

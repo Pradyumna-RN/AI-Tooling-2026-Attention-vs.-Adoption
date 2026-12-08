@@ -3,9 +3,9 @@
   "name": "secGapHint",
   "position": {
     "x": 724,
-    "y": 198,
+    "y": 192,
     "z": 1000,
-    "height": 32,
+    "height": 28,
     "width": 532,
     "tabOrder": 1000
   },

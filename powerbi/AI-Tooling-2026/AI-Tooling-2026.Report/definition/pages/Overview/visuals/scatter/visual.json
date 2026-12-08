@@ -3,9 +3,9 @@
   "name": "scatter",
   "position": {
     "x": 24,
-    "y": 616,
+    "y": 600,
     "z": 1000,
-    "height": 208,
+    "height": 224,
     "width": 1232,
     "tabOrder": 1000
   },
@@ -32,7 +32,7 @@
             }
           ]
         },
-        "Legend": {
+        "Series": {
           "projections": [
             {
               "field": {
@@ -99,12 +99,12 @@
                       "Entity": "Libraries"
                     }
                   },
-                  "Property": "Releases"
+                  "Property": "Bubble Size"
                 }
               },
-              "queryRef": "Libraries.Releases",
-              "nativeQueryRef": "Releases",
-              "displayName": "Releases (12m)"
+              "queryRef": "Libraries.Bubble Size",
+              "nativeQueryRef": "Bubble Size",
+              "displayName": "Releases (12m, log scale)"
             }
           ]
         }

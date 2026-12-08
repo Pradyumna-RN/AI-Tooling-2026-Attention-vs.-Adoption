@@ -17,7 +17,7 @@ table Tools
 		formatString: 0.0%
 		lineageTag: 4e7aede9-72c4-51fa-800a-33ce251b893d
 
-	measure 'No Release 12m' = CALCULATE(COUNTROWS(Tools), Tools[Releases12m] = 0, Tools[HasPackage] = 1)
+	measure 'No Release 12m' = CALCULATE(COUNTROWS(Tools), FILTER(Tools, Tools[Releases12m] = 0 && NOT ISBLANK(Tools[Releases12m]) && Tools[HasPackage] = 1))
 		formatString: #,0
 		lineageTag: 3b82bdbe-d3f4-566d-8053-23f5b6344548
 
@@ -121,6 +121,9 @@ table Tools
 		lineageTag: ee0ec0b8-8ad4-550f-aa9e-9602ad8b312b
 		summarizeBy: sum
 		sourceColumn: AgeYears
+
+	measure 'Releases 12m (display)' = IF(MAX(Tools[Releases12m]) >= 10000, "10,000+", IF(ISBLANK(MAX(Tools[Releases12m])), "", FORMAT(MAX(Tools[Releases12m]), "#,0")))
+		lineageTag: 9dceeebb-331d-5418-b6c3-693282fba1b9
 
 	partition Tools = m
 		mode: import

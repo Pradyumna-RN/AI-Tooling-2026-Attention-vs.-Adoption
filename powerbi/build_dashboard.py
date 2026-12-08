@@ -269,9 +269,9 @@ def canvas_visual():
 
 
 def section_label(name, text, hint):
-    left = textbox(name, MARGIN, 198, 700, 32, 1000,
+    left = textbox(name, MARGIN, 192, 700, 28, 1000,
                    [para(run(text, 12, bold=True, color=INDIGO))])
-    right = textbox(name + "Hint", 724, 198, 532, 32, 1000,
+    right = textbox(name + "Hint", 724, 192, 532, 28, 1000,
                     [para(run(hint, 9.5, color=MUTED), align="right")])
     return [left, right]
 
@@ -473,6 +473,20 @@ def patch_libraries_tmdl():
             "IF(SUM(Libraries[Stars]) > 0, LOG10(SUM(Libraries[Stars])))")
     path.write_text(text, encoding="utf-8")
     text = path.read_text(encoding="utf-8")
+    # Log-scaled bubble size for the scatter: raw release counts span 0..10000+,
+    # which would shrink every other bubble to a dot.
+    if "Bubble Size" not in text:
+        bguid = str(uuid.uuid5(uuid.NAMESPACE_URL, "ai-tooling-2026/libraries.bubblesize"))
+        baddition = (
+            "\tmeasure 'Bubble Size' = IF(ISBLANK(SUM(Libraries[Releases12m])), 1, LOG10(SUM(Libraries[Releases12m]) + 1))\n"
+            f"\t\tlineageTag: {bguid}\n\n"
+        )
+        bmarker = "\tpartition Libraries = m"
+        if bmarker not in text:
+            raise RuntimeError("Libraries.tmdl: partition marker not found")
+        text = text.replace(bmarker, baddition + bmarker, 1)
+        path.write_text(text, encoding="utf-8")
+        text = path.read_text(encoding="utf-8")
     if "Installs (log10)" in text:
         return
     def guid(name):
@@ -512,6 +526,24 @@ def patch_tools_tmdl():
     text = path.read_text(encoding="utf-8")
     text = text.replace('formatString: 0.00,,,"B"', 'formatString: 0.00')
     text = text.replace('formatString: 0.00,,"M"', 'formatString: 0.00')
+    # Blank (missing) Releases12m must not count as zero: DAX treats BLANK = 0
+    # as true in plain filter comparisons, so use an explicit FILTER.
+    text = text.replace(
+        "CALCULATE(COUNTROWS(Tools), Tools[Releases12m] = 0, Tools[HasPackage] = 1)",
+        "CALCULATE(COUNTROWS(Tools), FILTER(Tools, Tools[Releases12m] = 0 && NOT ISBLANK(Tools[Releases12m]) && Tools[HasPackage] = 1))")
+    # Display measure for the table: counts at GitHub's 10,000-item pagination
+    # cap are floors, so show "10,000+" instead of a false-exact 10000.
+    if "Releases 12m (display)" not in text:
+        guid = str(uuid.uuid5(uuid.NAMESPACE_URL, "ai-tooling-2026/tools.releasesdisplay"))
+        addition = (
+            "\tmeasure 'Releases 12m (display)' = IF(MAX(Tools[Releases12m]) >= 10000, \"10,000+\", "
+            "IF(ISBLANK(MAX(Tools[Releases12m])), \"\", FORMAT(MAX(Tools[Releases12m]), \"#,0\")))\n"
+            f"\t\tlineageTag: {guid}\n\n"
+        )
+        marker = "\tpartition Tools = m"
+        if marker not in text:
+            raise RuntimeError("Tools.tmdl: partition marker not found")
+        text = text.replace(marker, addition + marker, 1)
     path.write_text(text, encoding="utf-8")
 
 
@@ -615,7 +647,7 @@ def build_page1(D, templates):
 
     visuals["canvas"] = canvas_visual()
     visuals["header"] = header_band(
-        "● LIVE DATA · GITHUB + NPM + PYPI · DEC 2026",
+        "● SNAPSHOT · GITHUB + NPM + PYPI · DEC 2026",
         "AI tooling: attention is not adoption",
         "Stars measure attention. Installs measure adoption. The gap between them is the story.   →   Page 2: adoption map, maintenance & all 24 tools")
     visuals["slicerCat"] = slicer("slicerCat", 972, 284, "Tools", "Category", "Filter by category", synced=True)
@@ -641,7 +673,7 @@ def build_page1(D, templates):
     # --- Gap chart -----------------------------------------------------------
     gv = copy.deepcopy(templates["gap"])
     gv["name"] = "gap"
-    gv["position"] = {"x": MARGIN, "y": 234, "z": 1000, "height": 304, "width": 740, "tabOrder": 1000}
+    gv["position"] = {"x": MARGIN, "y": 224, "z": 1000, "height": 300, "width": 740, "tabOrder": 1000}
     gv["visual"]["objects"] = {
         "dataPoint": conditional_fill("TopGap", "Hype Gap",
                                       [(1, 0, AMBER), (4, 0, TEAL), (0, 0, MUTED)], TEAL),
@@ -660,7 +692,7 @@ def build_page1(D, templates):
     # --- Category installs ---------------------------------------------------
     cv = copy.deepcopy(templates["cat"])
     cv["name"] = "cat"
-    cv["position"] = {"x": 776, "y": 234, "z": 1000, "height": 304, "width": 480, "tabOrder": 1000}
+    cv["position"] = {"x": 776, "y": 224, "z": 1000, "height": 300, "width": 480, "tabOrder": 1000}
     # Single-series indigo bars. (A Legend role here turns each category into a
     # series and collapses the bars to hairlines -- verified in Desktop.)
     cv["visual"]["query"]["queryState"].pop("Legend", None)
@@ -685,7 +717,7 @@ def build_page1(D, templates):
                   / S["combined_monthly_downloads"])
     biggest_hype = max(libs, key=lambda t: t["hype_gap"])
     biggest_use = min(libs, key=lambda t: t["hype_gap"])
-    visuals["insightGap"] = insight_box("insightGap", 546, 62, [
+    visuals["insightGap"] = insight_box("insightGap", 532, 60, [
         (f"Two SDKs absorb {share}% of all installs", True),
         (f" ({top2[0]['name']} {fmt(top2[0]['monthly_downloads'])}, {top2[1]['name']} "
          f"{fmt(top2[1]['monthly_downloads'])}). The largest positive gap is ", False),
@@ -699,17 +731,19 @@ def build_page1(D, templates):
     # --- Adoption map scatter --------------------------------------------------
     sv = copy.deepcopy(templates["scatter"])
     sv["name"] = "scatter"
-    sv["position"] = {"x": MARGIN, "y": 616, "z": 1000, "height": 208, "width": CONTENT_W, "tabOrder": 1000}
+    sv["position"] = {"x": MARGIN, "y": 600, "z": 1000, "height": 224, "width": CONTENT_W, "tabOrder": 1000}
     sv["visual"]["query"] = {
         "queryState": {
             "Category": {"projections": [column_proj("Libraries", "Tool", active=True)]},
-            "Legend": {"projections": [column_proj("Libraries", "Category", active=True)]},
+            # Desktop's scatter legend well binds via the "Series" role (verified
+            # empirically: "Legend" alone renders single-colour bubbles, no legend).
+            "Series": {"projections": [column_proj("Libraries", "Category", active=True)]},
             "X": {"projections": [measure_proj("Libraries", "Installs (log10)",
                                                display="Monthly installs (log10)", native="Installs (log10)")]},
             "Y": {"projections": [measure_proj("Libraries", "Stars (log10)",
                                                display="GitHub stars (log10)", native="Stars (log10)")]},
-            "Size": {"projections": [measure_proj("Libraries", "Releases",
-                                                  display="Releases (12m)", native="Releases")]},
+            "Size": {"projections": [measure_proj("Libraries", "Bubble Size",
+                                                  display="Releases (12m, log scale)", native="Bubble Size")]},
         }
     }
     # No reference lines / data labels here: fixed-value reference lines forced
@@ -738,7 +772,7 @@ def build_page1(D, templates):
     autogen = next(t for t in tools if t["name"] == "AutoGen")
     ratio = round(langchain["monthly_downloads"] / llama["monthly_downloads"])
     lg_ratio = round(langchain["monthly_downloads"] / langgraph["monthly_downloads"])
-    visuals["insightQuad"] = insight_box("insightQuad", 832, 58, [
+    visuals["insightQuad"] = insight_box("insightQuad", 832, 64, [
         ("LangChain, LangGraph and Browser Use are the Leaders-quadrant agent frameworks", True),
         (f" — LangChain stands apart on scale ({fmt(langchain['monthly_downloads'])} installs with "
          f"{fmt(langchain['stars'])} stars, about {lg_ratio}× LangGraph's installs). "
@@ -814,7 +848,7 @@ def build_page2(D, templates):
     # --- Table: all 24 tools -------------------------------------------------------
     tv = copy.deepcopy(templates["tbl"])
     tv["name"] = "tbl"
-    tv["position"] = {"x": MARGIN, "y": 512, "z": 1000, "height": 306, "width": CONTENT_W, "tabOrder": 1000}
+    tv["position"] = {"x": MARGIN, "y": 512, "z": 1000, "height": 280, "width": CONTENT_W, "tabOrder": 1000}
     projections = tv["visual"]["query"]["queryState"]["Values"]["projections"]
     # JS column order: Tool, Category, Installs/mo, Stars, Installs/Star, Releases, Adoption, Hype, Gap, Quadrant
     keep = {(p["field"].get("Column", {}).get("Property")) for p in projections}
@@ -822,11 +856,20 @@ def build_page2(D, templates):
              "AdoptionScore", "HypeScore", "HypeGap", "Quadrant"]
     by_prop = {}
     for p in projections:
-        by_prop[p["field"]["Column"]["Property"]] = p
+        field = p["field"]
+        if "Column" in field:
+            by_prop[field["Column"]["Property"]] = p
+        elif "Measure" in field:
+            by_prop[field["Measure"]["Property"]] = p
     if "InstallsPerStar" not in keep:
         by_prop["InstallsPerStar"] = column_proj("Tools", "InstallsPerStar", native="Installs / star")
     by_prop["MonthlyInstalls"]["nativeQueryRef"] = "Installs / mo"
-    by_prop["Releases12m"]["nativeQueryRef"] = "Releases 12m"
+    if "Releases12m" in by_prop and "Column" in by_prop["Releases12m"]["field"]:
+        by_prop["Releases12m"]["nativeQueryRef"] = "Releases 12m"
+    # Bind the display measure instead of the raw column so capped counts
+    # render as "10,000+" (and missing counts as blank) in the table.
+    by_prop["Releases12m"] = measure_proj("Tools", "Releases 12m (display)",
+                                          display="Releases 12m", native="Releases 12m")
     display_names = {"Tool": "Tool", "Category": "Category", "MonthlyInstalls": "Installs / mo",
                      "Stars": "Stars", "InstallsPerStar": "Installs / star",
                      "Releases12m": "Releases 12m", "AdoptionScore": "Adoption",
@@ -836,11 +879,13 @@ def build_page2(D, templates):
     tv["visual"]["query"]["queryState"]["Values"]["projections"] = [by_prop[p] for p in order]
     tv["visual"]["query"]["sortDefinition"] = sort_by("Tools", "AdoptionScore", is_measure=False)
     widths = {"Tool": 150, "Category": 140, "MonthlyInstalls": 150, "Stars": 105,
-              "InstallsPerStar": 120, "Releases12m": 110, "AdoptionScore": 105,
+              "InstallsPerStar": 120, "Releases 12m (display)": 110, "AdoptionScore": 105,
               "HypeScore": 85, "HypeGap": 85, "Quadrant": 172}
     tv["visual"]["objects"] = {
         "grid": [obj({"gridVertical": lit("false"), "gridHorizontal": lit("true"),
                       "rowPadding": lit_num(1)})],
+        # Totals toggle property is "totals" (not "show") on the total object.
+        "total": [obj({"totals": lit("false")})],
         "values": [obj({"fontSize": lit_num(9), "fontFamily": lit_str("Segoe UI")})],
         "columnHeaders": [obj({
             "show": lit("true"),
@@ -871,17 +916,17 @@ def build_page2(D, templates):
     # --- Method & caveats ------------------------------------------------------------
     method = (
         "Method: GitHub stars, open issues (excl. PRs), age, last push and releases (paginated to the 12-month cutoff) "
-        "from the GitHub REST API; npm installs from the npm registry; PyPI installs from pypistats.org. "
-        "Adoption = downloads only (64% installs, 36% installs/star, percentile-weighted, libraries only). "
-        "Hype = 60% star velocity + 40% stars (all tools). Maintenance is shown separately, not scored.\n"
+        "from GitHub REST API, npm registry and pypistats.org. "
+        "Adoption = monthly installs percentile only (libraries only; installs-per-star dropped so stars don't build the gap into the formula). "
+        "Hype = 60% star velocity + 40% stars (all tools).\n"
         "Caveats: downloads include CI, mirrors and transitive dependency installs (inflating e.g. OpenAI SDK), so they "
         "overstate deliberate use for some; Ollama is mostly installed outside npm/PyPI, so it is undercounted like the "
-        "platforms. Stars are gameable. Vercel AI SDK release count is a floor (GitHub 10k pagination cap); pgvector "
-        "publishes tags, not Releases — its count is missing, not zero. Single Dec 2026 snapshot: stock, not growth."
+        "platforms. Stars are gameable. Vercel count is a floor (10k cap); pgvector's is missing, not zero. "
+        "Dec 2026 snapshot: stock, not growth."
     )
-    paragraphs = [para(run("Method & caveats — ", 7.5, bold=True, color=INK),
-                       run(method, 7.5, color=MUTED))]
-    visuals["methodNote"] = textbox("methodNote", MARGIN, 824, CONTENT_W, 68, 1000, paragraphs)
+    paragraphs = [para(run("Method & caveats — ", 7, bold=True, color=INK),
+                       run(method, 7, color=MUTED))]
+    visuals["methodNote"] = textbox("methodNote", MARGIN, 800, CONTENT_W, 92, 1000, paragraphs)
     return visuals
 
 

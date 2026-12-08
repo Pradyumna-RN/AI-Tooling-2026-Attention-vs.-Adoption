@@ -3,8 +3,10 @@
 -- Turns raw GitHub / npm / PyPI snapshots into an adoption view.
 --
 -- Two scores, deliberately separate:
---   adoption_score  = is it actually installed? (downloads only:
---                     installs + installs per star, renormalised)
+--   adoption_score  = is it actually installed? (monthly installs percentile
+--                     alone -- installs-per-star was dropped because it puts
+--                     stars in the adoption denominator, mechanically
+--                     inflating the hype gap for well-starred tools)
 --   hype_score      = is it attracting attention?
 -- Maintenance (releases in 12m, days since push, stale flag) is reported
 -- alongside but does NOT enter the adoption score -- mixing it in would
@@ -17,12 +19,17 @@
 -- by has_package), so their download counts cannot shift library scores;
 -- hype ranks stay over all tools because attention is comparable.
 -- ============================================================
-WITH base AS (
+WITH params AS (
+    -- Fixed snapshot date (keep in sync with collect.py SNAPSHOT_DATE) so
+    -- re-running this SQL later reproduces the same ages and scores.
+    SELECT DATE '2026-12-08' AS snapshot_date
+),
+base AS (
     SELECT
         *,
         COALESCE(npm_downloads_month, 0) + COALESCE(pypi_downloads_month, 0) AS monthly_downloads,
-        DATE_DIFF('day', CAST(created_at AS TIMESTAMP), CURRENT_TIMESTAMP) / 365.25 AS age_years,
-        DATE_DIFF('day', CAST(pushed_at AS TIMESTAMP), CURRENT_TIMESTAMP)          AS days_since_push,
+        DATE_DIFF('day', CAST(created_at AS TIMESTAMP), CAST((SELECT snapshot_date FROM params) AS TIMESTAMP)) / 365.25 AS age_years,
+        DATE_DIFF('day', CAST(pushed_at AS TIMESTAMP), CAST((SELECT snapshot_date FROM params) AS TIMESTAMP))          AS days_since_push,
         CASE
             WHEN name IN ('Dify', 'n8n', 'OpenHands') THEN 0  -- Docker-first platforms, not package-ranked
             WHEN COALESCE(npm_downloads_month, 0) + COALESCE(pypi_downloads_month, 0) > 0
@@ -43,11 +50,12 @@ derived AS (
 ranked AS (
     SELECT
         *,
-        -- Adoption components: libraries only (partitioned out), so platform
-        -- download counts cannot move library percentile ranks. Downloads only:
-        -- no releases/freshness components (maintenance is shown separately).
+        -- Adoption component: libraries only (partitioned out), so platform
+        -- download counts cannot move library percentile ranks. Installs alone:
+        -- no installs-per-star (stars in the denominator would build part of
+        -- the hype gap into the formula), no releases/freshness (maintenance
+        -- is shown separately).
         PERCENT_RANK() OVER (PARTITION BY has_package ORDER BY LN(monthly_downloads + 1))        AS p_downloads,
-        PERCENT_RANK() OVER (PARTITION BY has_package ORDER BY COALESCE(downloads_per_star, 0))  AS p_efficiency,
         -- Hype components: all tools (attention is comparable across platforms).
         PERCENT_RANK() OVER (ORDER BY stars_per_year)                   AS p_star_velocity,
         PERCENT_RANK() OVER (ORDER BY stars)                            AS p_stars
@@ -71,14 +79,10 @@ SELECT
     ROUND(open_issue_ratio * 1000, 1)             AS open_issues_per_1k_stars,
     stale,
     ROUND(age_years, 1)                           AS age_years,
-    -- Downloads only, weights renormalized (45+25 = 70 -> 64% installs,
-    -- 36% installs-per-star). Platforms are not adoption-scored.
+    -- Installs percentile alone (0-100). Platforms are not adoption-scored.
     CASE
         WHEN has_package = 0 THEN NULL
-        ELSE ROUND(100 * (
-            0.45 * p_downloads +
-            0.25 * p_efficiency
-        ) / 0.70, 1)
+        ELSE ROUND(100 * p_downloads, 1)
     END                                         AS adoption_score,
     ROUND(100 * (0.6 * p_star_velocity + 0.4 * p_stars), 1) AS hype_score
 FROM ranked

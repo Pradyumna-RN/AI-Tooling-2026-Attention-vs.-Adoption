@@ -26,6 +26,10 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "cache"
 TOKEN = os.environ.get("GITHUB_TOKEN")
+# Fixed snapshot date for reproducibility: the 12-month release window, ages
+# and scores are all computed as of this date, not the run date. Bump it when
+# re-pulling fresh data (--refresh).
+SNAPSHOT_DATE = dt.date(2026, 12, 8)
 
 # repo, display name, category, npm package, pypi package
 TOOLS = [
@@ -104,7 +108,7 @@ def main() -> int:
             return 1
 
     rows = []
-    cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    cutoff = (dt.datetime.combine(SNAPSHOT_DATE, dt.time.min, tzinfo=dt.timezone.utc) - dt.timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ")
     for repo, name, category, npm, pypi in TOOLS:
         slug = repo.replace("/", "__")
         meta = _get(f"https://api.github.com/repos/{repo}", CACHE / "github" / f"{slug}.json", refresh)
@@ -113,8 +117,7 @@ def main() -> int:
             continue
         # Paginate releases until a whole page is older than the 12-month
         # cutoff. (Fetching only page 1 caps counts at 100 -- several tools
-        # ship far more than that in a year, which also skews the URL scores:
-        # release cadence is 15% of the adoption score.)
+        # ship far more than that in a year, so counts would understate them.)
         releases = []
         releases_failed = False
         releases_capped = False

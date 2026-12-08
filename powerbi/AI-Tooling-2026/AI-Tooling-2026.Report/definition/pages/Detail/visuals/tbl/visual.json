@@ -5,7 +5,7 @@
     "x": 24,
     "y": 512,
     "z": 1000,
-    "height": 306,
+    "height": 280,
     "width": 1232,
     "tabOrder": 1000
   },
@@ -92,16 +92,16 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "Tools"
                     }
                   },
-                  "Property": "Releases12m"
+                  "Property": "Releases 12m (display)"
                 }
               },
-              "queryRef": "Tools.Releases12m",
+              "queryRef": "Tools.Releases 12m (display)",
               "nativeQueryRef": "Releases 12m",
               "displayName": "Releases 12m"
             },
@@ -209,6 +209,19 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -373,7 +386,7 @@
             }
           },
           "selector": {
-            "metadata": "Tools.Releases12m"
+            "metadata": "Tools.Releases 12m (display)"
           }
         },
         {

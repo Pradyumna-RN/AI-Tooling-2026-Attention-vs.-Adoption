@@ -1,25 +1,25 @@
 name,repo,category,has_package,stars,monthly_downloads,npm_downloads_month,pypi_downloads_month,downloads_per_star,stars_per_year,releases_12m,last_release_at,days_since_push,open_issues,open_issues_per_1k_stars,stale,age_years,adoption_score,hype_score,quadrant,hype_gap
 OpenAI SDK,openai/openai-python,Model SDK,1,32322,655836394,258418960,397417434,20291.0,5285.0,129,2026-12-08 01:39:43+05:30,0,33,1.0,0,6.1,100.0,23.5,Workhorses,-76.5
 Vercel AI SDK,vercel/ai,Model SDK,1,28438,193855018,193855018,,6817.0,8021.0,10000,2026-12-05 03:37:16+05:30,0,617,21.7,0,3.5,95.0,36.5,Workhorses,-58.5
-LangChain,langchain-ai/langchain,Agent framework,1,150515,175720206,16759151,158961055,1167.0,36335.0,365,2026-12-07 23:57:36+05:30,0,660,4.4,0,4.1,86.4,87.0,Leaders,0.6
+LangChain,langchain-ai/langchain,Agent framework,1,150515,175720206,16759151,158961055,1167.0,36335.0,365,2026-12-07 23:57:36+05:30,0,660,4.4,0,4.1,90.0,87.0,Leaders,-3.0
 LangGraph,langchain-ai/langgraph,Agent framework,1,45989,61595394,,61595394,1339.0,13814.0,176,2026-12-07 20:27:46+05:30,0,386,8.4,0,3.3,85.0,57.4,Leaders,-27.6
-pgvector,pgvector/pgvector,Vector store,1,23961,43889956,,43889956,1832.0,4255.0,,,0,7,0.3,0,5.6,83.6,12.2,Workhorses,-71.4
+pgvector,pgvector/pgvector,Vector store,1,23961,43889956,,43889956,1832.0,4255.0,,,0,7,0.3,0,5.6,80.0,12.2,Workhorses,-67.8
 Langfuse,langfuse/langfuse,Observability,1,38352,41106674,8946964,32159710,1072.0,10775.0,241,2026-12-04 16:23:21+05:30,0,370,9.6,0,3.6,75.0,50.4,Leaders,-24.6
-Qdrant,qdrant/qdrant,Vector store,1,35928,17093220,,17093220,476.0,5509.0,14,2026-12-01 18:21:01+05:30,0,511,14.2,0,6.5,66.8,27.8,Leaders,-39.0
-Ollama,ollama/ollama,Inference,1,189566,17197637,5072875,12124762,91.0,54952.0,117,2026-12-05 22:11:42+05:30,0,2748,14.5,0,3.4,59.3,95.7,Leaders,36.4
-Chroma,chroma-core/chroma,Vector store,1,29850,8725388,1243127,7482261,292.0,7149.0,22,2026-05-05 11:25:40+05:30,3,391,13.1,0,4.2,58.2,32.2,Workhorses,-26.0
-Pydantic AI,pydantic/pydantic-ai,Agent framework,1,21597,6623687,,6623687,307.0,8765.0,194,2026-12-05 03:07:44+05:30,0,1802,83.4,0,2.5,53.6,33.9,Workhorses,-19.7
-Weaviate,weaviate/weaviate,Vector store,1,16988,5658431,,5658431,333.0,1589.0,171,2026-12-05 01:33:08+05:30,0,524,30.8,0,10.7,52.1,1.7,Niche,-50.4
-Browser Use,browser-use/browser-use,Agent framework,1,123018,8235164,,8235164,67.0,58506.0,59,2026-12-02 20:10:52+05:30,1,170,1.4,0,2.1,46.1,93.0,Leaders,46.9
-promptfoo,promptfoo/promptfoo,Evaluation,1,28131,4988337,4970201,18136,177.0,7784.0,68,2026-12-03 04:16:07+05:30,0,201,7.1,0,3.6,43.6,32.2,Niche,-11.4
-DeepEval,confident-ai/deepeval,Evaluation,1,19962,3353063,,3353063,168.0,5996.0,11,2026-10-17 01:30:06+05:30,3,366,18.3,0,3.3,38.6,16.5,Niche,-22.1
-Milvus,milvus-io/milvus,Vector store,1,46832,3220715,,3220715,69.0,6479.0,40,2026-11-30 09:26:50+05:30,0,1100,23.5,0,7.2,31.8,38.3,Hyped,6.5
+Ollama,ollama/ollama,Inference,1,189566,17197637,5072875,12124762,91.0,54952.0,117,2026-12-05 22:11:42+05:30,0,2748,14.5,0,3.4,70.0,95.7,Leaders,25.7
+Qdrant,qdrant/qdrant,Vector store,1,35928,17093220,,17093220,476.0,5509.0,14,2026-12-01 18:21:01+05:30,0,511,14.2,0,6.5,65.0,27.8,Leaders,-37.2
+Chroma,chroma-core/chroma,Vector store,1,29850,8725388,1243127,7482261,292.0,7149.0,22,2026-05-05 11:25:40+05:30,3,391,13.1,0,4.2,60.0,32.2,Workhorses,-27.8
+Browser Use,browser-use/browser-use,Agent framework,1,123018,8235164,,8235164,67.0,58506.0,59,2026-12-02 20:10:52+05:30,1,170,1.4,0,2.1,55.0,93.0,Leaders,38.0
+Pydantic AI,pydantic/pydantic-ai,Agent framework,1,21597,6623687,,6623687,307.0,8765.0,194,2026-12-05 03:07:44+05:30,0,1802,83.4,0,2.5,50.0,33.9,Workhorses,-16.1
+Weaviate,weaviate/weaviate,Vector store,1,16988,5658431,,5658431,333.0,1589.0,171,2026-12-05 01:33:08+05:30,0,524,30.8,0,10.7,45.0,1.7,Niche,-43.3
+promptfoo,promptfoo/promptfoo,Evaluation,1,28131,4988337,4970201,18136,177.0,7784.0,68,2026-12-03 04:16:07+05:30,0,201,7.1,0,3.6,40.0,32.2,Niche,-7.8
+DeepEval,confident-ai/deepeval,Evaluation,1,19962,3353063,,3353063,168.0,5996.0,11,2026-10-17 01:30:06+05:30,3,366,18.3,0,3.3,35.0,16.5,Niche,-18.5
+Milvus,milvus-io/milvus,Vector store,1,46832,3220715,,3220715,69.0,6479.0,40,2026-11-30 09:26:50+05:30,0,1100,23.5,0,7.2,30.0,38.3,Hyped,8.3
+vLLM,vllm-project/vllm,Inference,1,98459,2849145,,2849145,29.0,25724.0,32,2026-11-17 04:52:00+05:30,0,3201,32.5,0,3.8,25.0,75.7,Hyped,50.7
 CrewAI,crewAIInc/crewAI,Agent framework,1,61627,2481916,,2481916,40.0,19780.0,136,2026-12-05 03:34:00+05:30,0,444,7.2,0,3.1,20.0,67.8,Hyped,47.8
-vLLM,vllm-project/vllm,Inference,1,98459,2849145,,2849145,29.0,25724.0,32,2026-11-17 04:52:00+05:30,0,3201,32.5,0,3.8,19.6,75.7,Hyped,56.1
-Phoenix,Arize-ai/phoenix,Observability,1,12580,534370,,534370,42.0,3086.0,354,2026-12-08 14:51:38+05:30,0,1101,87.5,0,4.1,15.4,2.6,Niche,-12.8
 LlamaIndex,run-llama/llama_index,RAG framework,1,53188,1685362,,1685362,32.0,12977.0,14,2026-11-14 04:08:15+05:30,0,490,9.2,0,4.1,15.0,58.3,Hyped,43.3
-AutoGen,microsoft/autogen,Agent framework,1,61977,453877,,453877,7.0,18739.0,0,2025-09-30 11:48:26+05:30,26,568,9.2,0,3.3,3.2,67.0,Hyped,63.8
-Semantic Kernel,microsoft/semantic-kernel,Agent framework,1,28854,363905,,363905,13.0,7637.0,37,2026-12-05 01:49:48+05:30,0,119,4.1,0,3.8,1.8,33.0,Niche,31.2
+Phoenix,Arize-ai/phoenix,Observability,1,12580,534370,,534370,42.0,3086.0,354,2026-12-08 14:51:38+05:30,0,1101,87.5,0,4.1,10.0,2.6,Niche,-7.4
+AutoGen,microsoft/autogen,Agent framework,1,61977,453877,,453877,7.0,18739.0,0,2025-09-30 11:48:26+05:30,26,568,9.2,0,3.3,5.0,67.0,Hyped,62.0
+Semantic Kernel,microsoft/semantic-kernel,Agent framework,1,28854,363905,,363905,13.0,7637.0,37,2026-12-05 01:49:48+05:30,0,119,4.1,0,3.8,0.0,33.0,Niche,33.0
 OpenHands,All-Hands-AI/OpenHands,Agent platform,0,95125,237337,,237337,,34744.0,80,2026-12-07 15:43:23+05:30,0,686,7.2,0,2.7,,79.1,Platform (not comparable),
 Dify,langgenius/dify,Agent platform,0,162628,0,,,,44461.0,24,2026-11-18 15:25:28+05:30,0,665,4.1,0,3.7,,91.3,Platform (not comparable),
 n8n,n8n-io/n8n,Agent platform,0,213457,487970,487970,,,28601.0,492,2026-12-07 14:16:08+05:30,0,315,1.5,0,7.5,,87.0,Platform (not comparable),
