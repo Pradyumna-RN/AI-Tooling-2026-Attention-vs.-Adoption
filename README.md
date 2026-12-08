@@ -29,7 +29,16 @@
 
 **Scores (0–100, percentile composites):** *Adoption* = monthly installs percentile alone, ranked over the 21 libraries only (installs‑per‑star was dropped so stars don't build part of the gap into the formula). *Hype* = 60% star velocity + 40% absolute stars, ranked over **the same 21 libraries** so the gap is like‑for‑like; the 3 platforms get no hype score — they are not rankable by installs (see below). Recomputing hype over 21 instead of 24 tools does not change the conclusions: AutoGen is still the #1 gap (+72, was +62) and the top workhorses are unchanged. *Gap* = hype − adoption. Quadrants split libraries at their median installs/stars. Maintenance (releases in 12m, days since push) is shown separately and does not enter the adoption score; no tool is stale by a 90‑day‑since‑push definition (range 0–26 days). Ages and the release window are computed as of a fixed snapshot date (2026‑12‑08), not the run date.
 
-**Sensitivity:** varying the hype weights across 40/60, 50/50, 60/40 and 70/30 (velocity/stars) leaves the rankings unchanged — the top‑5 gaps (AutoGen, vLLM, CrewAI, LlamaIndex, Browser Use) and top‑3 workhorses (OpenAI SDK, pgvector, Vercel AI SDK) are identical in every run (`data/processed/hype_sensitivity.csv`). Top gaps are therefore robust to weight choice.
+**Sensitivity:** varying the hype weights (velocity/stars) leaves the rankings unchanged — top gaps are robust to weight choice:
+
+| Velocity / stars | Top‑5 hype gaps | Top‑3 workhorses |
+|---|---|---|
+| 40 / 60 | AutoGen, vLLM, CrewAI, LlamaIndex, Browser Use | OpenAI SDK, pgvector, Vercel AI SDK |
+| 50 / 50 | AutoGen, vLLM, CrewAI, LlamaIndex, Browser Use | OpenAI SDK, pgvector, Vercel AI SDK |
+| 60 / 40 (used) | AutoGen, vLLM, CrewAI, LlamaIndex, Browser Use | OpenAI SDK, pgvector, Vercel AI SDK |
+| 70 / 30 | AutoGen, vLLM, CrewAI, LlamaIndex, Browser Use | OpenAI SDK, pgvector, Vercel AI SDK |
+
+(Full output: `data/processed/hype_sensitivity.csv`.)
 
 **Sample limits:** n = 24 tools, single snapshot, so findings are exploratory, not conclusive.
 
