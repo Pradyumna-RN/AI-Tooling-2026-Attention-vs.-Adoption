@@ -733,14 +733,17 @@ def build_page1(D, templates):
     visuals["scatter"] = sv
 
     langchain = next(t for t in tools if t["name"] == "LangChain")
+    langgraph = next(t for t in tools if t["name"] == "LangGraph")
     llama = next(t for t in tools if t["name"] == "LlamaIndex")
     autogen = next(t for t in tools if t["name"] == "AutoGen")
     ratio = round(langchain["monthly_downloads"] / llama["monthly_downloads"])
+    lg_ratio = round(langchain["monthly_downloads"] / langgraph["monthly_downloads"])
     visuals["insightQuad"] = insight_box("insightQuad", 832, 58, [
-        ("LangChain is the only agent framework both widely discussed and widely installed", True),
-        (f" ({fmt(langchain['monthly_downloads'])} installs, {fmt(langchain['stars'])} stars). "
-         f"LlamaIndex has {fmt(llama['stars'])} stars but {fmt(llama['monthly_downloads'])} installs — "
-         f"roughly {ratio}× fewer. AutoGen sits furthest into “hyped” with ", False),
+        ("LangChain, LangGraph and Browser Use are the Leaders-quadrant agent frameworks", True),
+        (f" — LangChain stands apart on scale ({fmt(langchain['monthly_downloads'])} installs with "
+         f"{fmt(langchain['stars'])} stars, about {lg_ratio}× LangGraph's installs). "
+         f"LlamaIndex has {fmt(llama['stars'])} stars but only {fmt(llama['monthly_downloads'])} installs — "
+         f"roughly {ratio}× fewer than LangChain. AutoGen sits furthest into “hyped” with ", False),
         (f"{autogen['releases_12m']} releases in 12 months", True),
         (". Excluded from install rankings: n8n (213k★), Dify (163k★), OpenHands (95k★) — Docker platforms.", False),
     ])
@@ -786,20 +789,20 @@ def build_page2(D, templates):
     iv["name"] = "issues"
     iv["position"] = {"x": 652, "y": 104, "z": 1000, "height": 334, "width": 604, "tabOrder": 1000}
     iv["visual"]["objects"] = {
-        "dataPoint": conditional_fill("TopIssues", "Issues per 1k", [(1, 100, AMBER)], VIOLET),
+        "dataPoint": conditional_fill("TopIssues", "Issues per 1k", [(1, 50, AMBER)], VIOLET),
         "labels": labels_props(True, 9, precision=0),
         "legend": legend_props(False),
         "layout": [obj({"clusteredGapSize": lit_num(6)})],
         "categoryAxis": axis_props(font_size=9),
         "valueAxis": axis_props(grid=True),
     }
-    container = chart_container("Open issues per 1,000 stars — amber = over 100", None)
+    container = chart_container("Open issues per 1,000 stars — amber = over 50", None)
     container.update(card_chrome())
     iv["visual"]["visualContainerObjects"] = container
     visuals["issues"] = iv
 
     # --- Insight: maintenance -----------------------------------------------------
-    n100 = len([t for t in tools if t["releases_12m"] >= 100])
+    n100 = len([t for t in tools if (t["releases_12m"] or 0) >= 100])
     zero = [t["name"] for t in libs if t["releases_12m"] == 0]
     visuals["insightMaint"] = insight_box("insightMaint", 446, 58, [
         (f"{n100} tools shipped 100+ releases in the last year, while {', '.join(zero)} shipped none. ", False),
@@ -867,16 +870,17 @@ def build_page2(D, templates):
 
     # --- Method & caveats ------------------------------------------------------------
     method = (
-        "Method: GitHub stars, open issues, age, last push and releases from the GitHub REST API; "
-        "npm installs from the npm registry; PyPI installs from pypistats.org. "
-        "Adoption = 45% installs, 25% installs/star, 15% releases (12m), 15% freshness (percentile-weighted). "
-        "Hype = 60% star velocity + 40% stars.\n"
-        "Caveats: downloads include CI and mirrors — they overstate human use for some tools, understate it for others. "
-        "Stars are gameable. Single Dec 2026 snapshot: stock, not growth. Docker platforms (Dify, n8n, OpenHands) "
-        "excluded from install ranking."
+        "Method: GitHub stars, open issues (excl. PRs), age, last push and releases (paginated to the 12-month cutoff) "
+        "from the GitHub REST API; npm installs from the npm registry; PyPI installs from pypistats.org. "
+        "Adoption = downloads only (64% installs, 36% installs/star, percentile-weighted, libraries only). "
+        "Hype = 60% star velocity + 40% stars (all tools). Maintenance is shown separately, not scored.\n"
+        "Caveats: downloads include CI, mirrors and transitive dependency installs (inflating e.g. OpenAI SDK), so they "
+        "overstate deliberate use for some; Ollama is mostly installed outside npm/PyPI, so it is undercounted like the "
+        "platforms. Stars are gameable. Vercel AI SDK release count is a floor (GitHub 10k pagination cap); pgvector "
+        "publishes tags, not Releases — its count is missing, not zero. Single Dec 2026 snapshot: stock, not growth."
     )
-    paragraphs = [para(run("Method & caveats — ", 8, bold=True, color=INK),
-                       run(method, 8, color=MUTED))]
+    paragraphs = [para(run("Method & caveats — ", 7.5, bold=True, color=INK),
+                       run(method, 7.5, color=MUTED))]
     visuals["methodNote"] = textbox("methodNote", MARGIN, 824, CONTENT_W, 68, 1000, paragraphs)
     return visuals
 

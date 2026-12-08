@@ -111,11 +111,64 @@ def main() -> int:
         if not meta:
             print(f"  skip {name}: repo not found")
             continue
-        releases = _get(
-            f"https://api.github.com/repos/{repo}/releases?per_page=100",
-            CACHE / "github" / f"{slug}__releases.json",
-            refresh,
-        ) or []
+        # Paginate releases until a whole page is older than the 12-month
+        # cutoff. (Fetching only page 1 caps counts at 100 -- several tools
+        # ship far more than that in a year, which also skews the URL scores:
+        # release cadence is 15% of the adoption score.)
+        releases = []
+        releases_failed = False
+        releases_capped = False
+        page = 1
+        while True:  # terminates via the break conditions (finite release history)
+            try:
+                page_data = _get(
+                    f"https://api.github.com/repos/{repo}/releases?per_page=100&page={page}",
+                    CACHE / "github" / f"{slug}__releases_p{page}.json",
+                    refresh,
+                )
+            except Exception as e:
+                # GitHub caps list pagination at 1000 items (422 beyond that).
+                # Past page 1 that means "count is a floor", not missing data.
+                if page == 1:
+                    raise
+                print(f"  WARNING {name}: releases pagination stopped at page {page} ({e}); count is a floor")
+                releases_capped = True
+                break
+            if page_data is None:
+                releases_failed = True
+                break
+            releases.extend(page_data)
+            if len(page_data) < 100:
+                break
+            published = [r.get("published_at") for r in page_data if r.get("published_at")]
+            if not published or max(published) < cutoff:
+                break
+            page += 1
+        if releases_failed:
+            print(f"  WARNING {name}: releases fetch incomplete")
+
+        # Open issues excluding PRs: meta["open_issues_count"] counts issues +
+        # pull requests together, which would mislabel the support-load chart.
+        # The search API's type:issue total is issues only (1 request/tool).
+        meta_issues = meta.get("open_issues_count")
+        issues_only = None
+        # Use the canonical full_name from meta: renamed orgs (e.g. OpenHands)
+        # redirect on the repo endpoint but fail validation in Search.
+        search_repo = meta.get("full_name") or repo
+        try:
+            search = _get(
+                f"https://api.github.com/search/issues?q=repo:{search_repo}+type:issue+state:open&per_page=1",
+                CACHE / "github" / f"{slug}__open_issues.json",
+                refresh,
+            )
+        except Exception as e:
+            print(f"  WARNING {name}: issues search failed ({e})")
+            search = None
+        if search is not None:
+            issues_only = search.get("total_count")
+        if issues_only is None:
+            print(f"  WARNING {name}: issues-only count unavailable, falling back to meta count (includes PRs)")
+            issues_only = meta_issues
 
         npm_dl = None
         if npm:
@@ -140,15 +193,24 @@ def main() -> int:
             "pypi_package": pypi,
             "stars": meta.get("stargazers_count"),
             "forks": meta.get("forks_count"),
-            "open_issues": meta.get("open_issues_count"),
+            "open_issues": issues_only,
+            "open_prs": (meta_issues - issues_only) if (meta_issues is not None and issues_only is not None) else None,
             "created_at": meta.get("created_at"),
             "pushed_at": meta.get("pushed_at"),
             "archived": meta.get("archived"),
             "license": (meta.get("license") or {}).get("spdx_id"),
             "description": meta.get("description"),
             "release_count": len(releases),
-            "last_release_at": releases[0]["published_at"] if releases else None,
-            "releases_12m": sum(
+            "releases_pagination_capped": releases_capped,
+            # releases[0] is not necessarily the latest published (drafts/prerelease
+            # ordering), so take the max published_at explicitly (e.g. Chroma).
+            "last_release_at": max(
+                (r["published_at"] for r in releases if r.get("published_at")), default=None
+            ),
+            # Missing != zero: a repo with no GitHub Releases at all (e.g. pgvector,
+            # which publishes versions as tags) or a failed fetch has releases_12m =
+            # null, so scoring renormalizes instead of penalising it as "unmaintained".
+            "releases_12m": None if (releases_failed or not releases) else sum(
                 1 for r in releases
                 if r.get("published_at") and r["published_at"] >= cutoff
             ),

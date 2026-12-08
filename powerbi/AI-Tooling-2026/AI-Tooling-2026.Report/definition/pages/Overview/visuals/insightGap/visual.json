@@ -28,7 +28,7 @@
                     }
                   },
                   {
-                    "value": " (OpenAI SDK 649.6M, Vercel AI SDK 193.9M). The largest positive gap is ",
+                    "value": " (OpenAI SDK 655.8M, Vercel AI SDK 193.9M). The largest positive gap is ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -36,7 +36,7 @@
                     }
                   },
                   {
-                    "value": "AutoGen (+57.9)",
+                    "value": "AutoGen (+63.8)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -45,7 +45,7 @@
                     }
                   },
                   {
-                    "value": ": 62k stars but 446k installs. The largest negative gap is ",
+                    "value": ": 62k stars but 454k installs. The largest negative gap is ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -53,7 +53,7 @@
                     }
                   },
                   {
-                    "value": "OpenAI SDK (-57.6)",
+                    "value": "OpenAI SDK (-76.5)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",

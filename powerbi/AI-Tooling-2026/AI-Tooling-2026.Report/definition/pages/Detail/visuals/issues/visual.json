@@ -112,7 +112,7 @@
                               },
                               "Right": {
                                 "Literal": {
-                                  "Value": "100D"
+                                  "Value": "50D"
                                 }
                               }
                             }
@@ -368,7 +368,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Open issues per 1,000 stars \u2014 amber = over 100'"
+                  "Value": "'Open issues per 1,000 stars \u2014 amber = over 50'"
                 }
               }
             },

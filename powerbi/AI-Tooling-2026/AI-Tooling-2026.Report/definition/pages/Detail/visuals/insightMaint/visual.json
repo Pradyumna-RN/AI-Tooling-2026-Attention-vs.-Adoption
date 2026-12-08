@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "11 tools shipped 100+ releases in the last year, while pgvector, AutoGen shipped none. ",
+                    "value": "11 tools shipped 100+ releases in the last year, while AutoGen shipped none. ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",

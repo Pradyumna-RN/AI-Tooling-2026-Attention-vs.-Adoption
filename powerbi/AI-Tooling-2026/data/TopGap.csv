@@ -1,11 +1,11 @@
 Tool,HypeGap
-AutoGen,57.9
-OpenAI SDK,-57.6
-pgvector,-50.4
-Weaviate,-50.3
-vLLM,47.4
-Browser Use,46.7
-Vercel AI SDK,-41.5
-Ollama,39.4
-LlamaIndex,35.5
-CrewAI,35.4
+OpenAI SDK,-76.5
+pgvector,-71.4
+AutoGen,63.8
+Vercel AI SDK,-58.5
+vLLM,56.1
+Weaviate,-50.4
+CrewAI,47.8
+Browser Use,46.9
+LlamaIndex,43.3
+Qdrant,-39.0

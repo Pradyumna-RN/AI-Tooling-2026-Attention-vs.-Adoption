@@ -22,16 +22,16 @@
                     "value": "Method & caveats \u2014 ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8pt",
+                      "fontSize": "7.5pt",
                       "fontWeight": "bold",
                       "color": "#17123B"
                     }
                   },
                   {
-                    "value": "Method: GitHub stars, open issues, age, last push and releases from the GitHub REST API; npm installs from the npm registry; PyPI installs from pypistats.org. Adoption = 45% installs, 25% installs/star, 15% releases (12m), 15% freshness (percentile-weighted). Hype = 60% star velocity + 40% stars.\nCaveats: downloads include CI and mirrors \u2014 they overstate human use for some tools, understate it for others. Stars are gameable. Single Dec 2026 snapshot: stock, not growth. Docker platforms (Dify, n8n, OpenHands) excluded from install ranking.",
+                    "value": "Method: GitHub stars, open issues (excl. PRs), age, last push and releases (paginated to the 12-month cutoff) from the GitHub REST API; npm installs from the npm registry; PyPI installs from pypistats.org. Adoption = downloads only (64% installs, 36% installs/star, percentile-weighted, libraries only). Hype = 60% star velocity + 40% stars (all tools). Maintenance is shown separately, not scored.\nCaveats: downloads include CI, mirrors and transitive dependency installs (inflating e.g. OpenAI SDK), so they overstate deliberate use for some; Ollama is mostly installed outside npm/PyPI, so it is undercounted like the platforms. Stars are gameable. Vercel AI SDK release count is a floor (GitHub 10k pagination cap); pgvector publishes tags, not Releases \u2014 its count is missing, not zero. Single Dec 2026 snapshot: stock, not growth.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8pt",
+                      "fontSize": "7.5pt",
                       "color": "#6B6D7A"
                     }
                   }

@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "LangChain is the only agent framework both widely discussed and widely installed",
+                    "value": "LangChain, LangGraph and Browser Use are the Leaders-quadrant agent frameworks",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -28,7 +28,7 @@
                     }
                   },
                   {
-                    "value": " (174.2M installs, 150k stars). LlamaIndex has 53k stars but 1.7M installs \u2014 roughly 105\u00d7 fewer. AutoGen sits furthest into \u201chyped\u201d with ",
+                    "value": " \u2014 LangChain stands apart on scale (175.7M installs with 151k stars, about 3\u00d7 LangGraph's installs). LlamaIndex has 53k stars but only 1.7M installs \u2014 roughly 104\u00d7 fewer than LangChain. AutoGen sits furthest into \u201chyped\u201d with ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",

@@ -1,11 +1,11 @@
 Tool,AdoptionScore,HypeScore
-OpenAI SDK,81.1,23.5
-Vercel AI SDK,78.0,36.5
-LangChain,72.8,87.0
-LangGraph,72.0,57.4
-Langfuse,65.9,50.4
-pgvector,62.6,12.2
-Ollama,56.3,95.7
-Qdrant,54.3,27.8
-Pydantic AI,52.8,33.9
-Weaviate,52.0,1.7
+OpenAI SDK,100.0,23.5
+Vercel AI SDK,95.0,36.5
+LangChain,86.4,87.0
+LangGraph,85.0,57.4
+pgvector,83.6,12.2
+Langfuse,75.0,50.4
+Qdrant,66.8,27.8
+Ollama,59.3,95.7
+Chroma,58.2,32.2
+Pydantic AI,53.6,33.9

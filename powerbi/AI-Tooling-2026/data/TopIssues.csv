@@ -1,11 +1,11 @@
 Tool,OpenIssuesPer1k
-vLLM,122.5
-Pydantic AI,115.0
-Phoenix,101.5
-Vercel AI SDK,65.8
-Weaviate,54.6
-DeepEval,49.3
-promptfoo,46.5
-Chroma,34.2
-Milvus,34.1
-Langfuse,33.8
+Phoenix,87.5
+Pydantic AI,83.4
+vLLM,32.5
+Weaviate,30.8
+Milvus,23.5
+Vercel AI SDK,21.7
+DeepEval,18.3
+Ollama,14.5
+Qdrant,14.2
+Chroma,13.1
