@@ -6,19 +6,34 @@
 
 ![Power BI dashboard, page 1 — the gap](assets/dashboard-powerbi.png)
 
+![Power BI dashboard, page 2 — adoption map, maintenance and all tools](assets/dashboard-powerbi-2.png)
+
 *[Open the Power BI dashboard](powerbi/AI-Tooling-2026/AI-Tooling-2026.pbip)* (2 pages; page 2 covers scores, support load and all 24 tools) · 24 tools · 1.62M GitHub stars · **1.26B monthly installs**
 
 ## Three findings
 
 1. **Installs are extremely concentrated.** OpenAI SDK (~656M/month) and Vercel AI SDK (~194M/month) account for **68%** of all installs in the set, ahead of LangChain (~176M/month). The rest of the market shares the remaining third. Caveat: package downloads include transitive and CI installs, so part of OpenAI SDK's lead reflects dependency ubiquity rather than deliberate choice.
-2. **Attention is a poor proxy for use.** The largest hype gap is AutoGen (**+62**: 62k stars, 454k installs, and no release in 12 months — last release September 2025). The largest workhorse gaps are OpenAI SDK (**−77**) and pgvector (**−68**): heavily installed, comparatively little talked about.
+2. **Attention is a poor proxy for use.** The largest hype gap is AutoGen (**+72**: 62k stars, 454k installs, and no release in 12 months — last release September 2025). The largest workhorse gaps are OpenAI SDK (**−73**) and pgvector (**−66**): heavily installed, comparatively little talked about. Statistically, stars and installs are essentially uncorrelated across the 21 libraries — **Spearman ρ = 0.06 (p = 0.79, n = 21)**, so stars explain almost none of the variation in installs (see `assets/stars_vs_installs.png`).
 3. **LangChain, LangGraph and Browser Use are the Leaders‑quadrant agent frameworks** (above‑median installs *and* stars), but LangChain stands apart on scale — ~176M installs with 150k stars, about 3× LangGraph's installs. LlamaIndex has 53k stars but only ~1.7M installs, roughly 100× fewer than LangChain — a caution against reading stars as market share.
+
+## So what?
+
+- **Choosing a stack:** don't use stars as a shortlist filter — with ρ ≈ 0.06 they tell you almost nothing about use. Check installs *and* release cadence first; that combination rules out high-attention, unmaintained options like AutoGen before they cost you migration effort.
+- **DevRel / platform budget:** high-gap tools (AutoGen +72, vLLM +60, CrewAI +58) are attention-rich but not growing in installs. Investigate before sponsoring or partnering — you would be buying visibility, not usage.
+- **Where the users actually are:** the workhorses (OpenAI SDK −73, pgvector −66, Vercel AI SDK −53) are where integrations, tutorials and support content reach the most installs per star.
+- **For analysts:** installs are also an imperfect proxy (CI and transitive installs inflate dependency hubs), so triangulate with a second signal — issue activity, dependents, or release cadence — before drawing conclusions.
 
 ## Method
 
 **Pipeline:** `src/collect.py` pulls GitHub REST (stars, issues‑only counts excluding PRs, releases **paginated to the 12‑month cutoff**, last release = max `published_at`), npm and PyPI monthly downloads, with response caching. `sql/01_adoption_metrics.sql` + `src/analyze.py` score the tools; `powerbi/build_dashboard.py` regenerates the report CSVs from `powerbi/data.json` and rebuilds the two‑page PBIP report.
 
-**Scores (0–100, percentile composites):** *Adoption* = monthly installs percentile alone, ranked over the 21 libraries only (installs‑per‑star was dropped so stars don't build part of the gap into the formula). *Hype* = 60% star velocity + 40% absolute stars, over all 24 tools. *Gap* = hype − adoption. Quadrants split libraries at their median installs/stars. Maintenance (releases in 12m, days since push) is shown separately and does not enter the adoption score; no tool is stale by a 90‑day‑since‑push definition (range 0–26 days). Ages and the release window are computed as of a fixed snapshot date (2026‑12‑08), not the run date.
+**Scores (0–100, percentile composites):** *Adoption* = monthly installs percentile alone, ranked over the 21 libraries only (installs‑per‑star was dropped so stars don't build part of the gap into the formula). *Hype* = 60% star velocity + 40% absolute stars, ranked over **the same 21 libraries** so the gap is like‑for‑like; the 3 platforms get no hype score — they are not rankable by installs (see below). Recomputing hype over 21 instead of 24 tools does not change the conclusions: AutoGen is still the #1 gap (+72, was +62) and the top workhorses are unchanged. *Gap* = hype − adoption. Quadrants split libraries at their median installs/stars. Maintenance (releases in 12m, days since push) is shown separately and does not enter the adoption score; no tool is stale by a 90‑day‑since‑push definition (range 0–26 days). Ages and the release window are computed as of a fixed snapshot date (2026‑12‑08), not the run date.
+
+**Sensitivity:** varying the hype weights across 40/60, 50/50, 60/40 and 70/30 (velocity/stars) leaves the rankings unchanged — the top‑5 gaps (AutoGen, vLLM, CrewAI, LlamaIndex, Browser Use) and top‑3 workhorses (OpenAI SDK, pgvector, Vercel AI SDK) are identical in every run (`data/processed/hype_sensitivity.csv`). Top gaps are therefore robust to weight choice.
+
+**Sample limits:** n = 24 tools, single snapshot, so findings are exploratory, not conclusive.
+
+![Stars vs monthly installs (log scales, 21 libraries) — no visible relationship](assets/stars_vs_installs.png)
 
 **Platforms & missing data:** Docker‑first platforms (Dify, n8n, OpenHands) are excluded from install‑based ranking and scoring, because package downloads undercount them. pgvector publishes versions as tags, not GitHub Releases, so its release count is treated as **missing**, not zero (AutoGen's zero is genuine: releases exist, none in the last 12 months). Vercel AI SDK's release count is a floor: it exceeds GitHub's 10,000‑item pagination cap.
 
@@ -39,3 +54,5 @@ python powerbi/build_dashboard.py
 # open powerbi/AI-Tooling-2026/AI-Tooling-2026.pbip in Power BI Desktop and Refresh
 # (the model reads CSVs via the DataFolder parameter — "data" relative to the project folder)
 ```
+
+**Skills demonstrated:** API data collection (GitHub REST, npm, PyPI) · SQL (DuckDB percentile scoring) · Python (pandas, scipy, matplotlib) · Power BI (PBIP, DAX, custom theme) · data‑quality handling (missing vs zero, pagination caps, renamed repos) · metric design (like‑for‑like populations, sensitivity checks)

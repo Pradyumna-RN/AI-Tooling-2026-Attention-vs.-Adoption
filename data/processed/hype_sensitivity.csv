@@ -1,0 +1,5 @@
+w_velocity,w_stars,top1,top2,top3,top4,top5,workhorse1,workhorse2,workhorse3
+40,60,AutoGen,vLLM,CrewAI,LlamaIndex,Browser Use,OpenAI SDK,pgvector,Vercel AI SDK
+50,50,AutoGen,vLLM,CrewAI,LlamaIndex,Browser Use,OpenAI SDK,pgvector,Vercel AI SDK
+60,40,AutoGen,vLLM,CrewAI,LlamaIndex,Browser Use,OpenAI SDK,pgvector,Vercel AI SDK
+70,30,AutoGen,vLLM,CrewAI,LlamaIndex,Browser Use,OpenAI SDK,pgvector,Vercel AI SDK

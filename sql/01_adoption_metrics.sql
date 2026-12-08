@@ -56,9 +56,10 @@ ranked AS (
         -- the hype gap into the formula), no releases/freshness (maintenance
         -- is shown separately).
         PERCENT_RANK() OVER (PARTITION BY has_package ORDER BY LN(monthly_downloads + 1))        AS p_downloads,
-        -- Hype components: all tools (attention is comparable across platforms).
-        PERCENT_RANK() OVER (ORDER BY stars_per_year)                   AS p_star_velocity,
-        PERCENT_RANK() OVER (ORDER BY stars)                            AS p_stars
+        -- Hype components: same 21-library population as adoption, so the
+        -- hype-adoption gap is like-for-like. Platforms get NULL hype below.
+        PERCENT_RANK() OVER (PARTITION BY has_package ORDER BY stars_per_year)                   AS p_star_velocity,
+        PERCENT_RANK() OVER (PARTITION BY has_package ORDER BY stars)                            AS p_stars
     FROM derived
 )
 SELECT
@@ -84,6 +85,8 @@ SELECT
         WHEN has_package = 0 THEN NULL
         ELSE ROUND(100 * p_downloads, 1)
     END                                         AS adoption_score,
-    ROUND(100 * (0.6 * p_star_velocity + 0.4 * p_stars), 1) AS hype_score
+    CASE WHEN has_package = 0 THEN NULL
+         ELSE ROUND(100 * (0.6 * p_star_velocity + 0.4 * p_stars), 1)
+    END                                         AS hype_score
 FROM ranked
 ORDER BY adoption_score DESC NULLS LAST;

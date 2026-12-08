@@ -1,22 +1,22 @@
 Tool,Category,MonthlyInstalls,Stars,Releases12m,AdoptionScore,HypeGap
-OpenAI SDK,Model SDK,655836394,32322,129,100.0,-76.5
-Vercel AI SDK,Model SDK,193855018,28438,10000,95.0,-58.5
-LangChain,Agent framework,175720206,150515,365,90.0,-3.0
-LangGraph,Agent framework,61595394,45989,176,85.0,-27.6
-pgvector,Vector store,43889956,23961,,80.0,-67.8
-Langfuse,Observability,41106674,38352,241,75.0,-24.6
-Ollama,Inference,17197637,189566,117,70.0,25.7
-Qdrant,Vector store,17093220,35928,14,65.0,-37.2
-Chroma,Vector store,8725388,29850,22,60.0,-27.8
-Browser Use,Agent framework,8235164,123018,59,55.0,38.0
-Pydantic AI,Agent framework,6623687,21597,194,50.0,-16.1
-Weaviate,Vector store,5658431,16988,171,45.0,-43.3
-promptfoo,Evaluation,4988337,28131,68,40.0,-7.8
-DeepEval,Evaluation,3353063,19962,11,35.0,-18.5
-Milvus,Vector store,3220715,46832,40,30.0,8.3
-vLLM,Inference,2849145,98459,32,25.0,50.7
-CrewAI,Agent framework,2481916,61627,136,20.0,47.8
-LlamaIndex,RAG framework,1685362,53188,14,15.0,43.3
-Phoenix,Observability,534370,12580,354,10.0,-7.4
-AutoGen,Agent framework,453877,61977,0,5.0,62.0
-Semantic Kernel,Agent framework,363905,28854,37,0.0,33.0
+OpenAI SDK,Model SDK,655836394,32322,129,100.0,-73.0
+Vercel AI SDK,Model SDK,193855018,28438,10000,95.0,-53.0
+LangChain,Agent framework,175720206,150515,365,90.0,2.0
+LangGraph,Agent framework,61595394,45989,176,85.0,-19.0
+pgvector,Vector store,43889956,23961,,80.0,-66.0
+Langfuse,Observability,41106674,38352,241,75.0,-17.0
+Ollama,Inference,17197637,189566,117,70.0,27.0
+Qdrant,Vector store,17093220,35928,14,65.0,-33.0
+Chroma,Vector store,8725388,29850,22,60.0,-23.0
+Browser Use,Agent framework,8235164,123018,59,55.0,41.0
+Pydantic AI,Agent framework,6623687,21597,194,50.0,-11.0
+Weaviate,Vector store,5658431,16988,171,45.0,-43.0
+promptfoo,Evaluation,4988337,28131,68,40.0,-3.0
+DeepEval,Evaluation,3353063,19962,11,35.0,-16.0
+Milvus,Vector store,3220715,46832,40,30.0,14.0
+vLLM,Inference,2849145,98459,32,25.0,60.0
+CrewAI,Agent framework,2481916,61627,136,20.0,58.0
+LlamaIndex,RAG framework,1685362,53188,14,15.0,52.0
+Phoenix,Observability,534370,12580,354,10.0,-7.0
+AutoGen,Agent framework,453877,61977,0,5.0,72.0
+Semantic Kernel,Agent framework,363905,28854,37,0.0,38.0

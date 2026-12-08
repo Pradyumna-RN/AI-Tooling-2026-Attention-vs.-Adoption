@@ -32,9 +32,9 @@
       "stale": 0,
       "age_years": 6.1,
       "adoption_score": 100.0,
-      "hype_score": 23.5,
+      "hype_score": 27.0,
       "quadrant": "Workhorses",
-      "hype_gap": -76.5
+      "hype_gap": -73.0
     },
     {
       "name": "Vercel AI SDK",
@@ -55,9 +55,9 @@
       "stale": 0,
       "age_years": 3.5,
       "adoption_score": 95.0,
-      "hype_score": 36.5,
+      "hype_score": 42.0,
       "quadrant": "Workhorses",
-      "hype_gap": -58.5
+      "hype_gap": -53.0
     },
     {
       "name": "LangChain",
@@ -78,9 +78,9 @@
       "stale": 0,
       "age_years": 4.1,
       "adoption_score": 90.0,
-      "hype_score": 87.0,
+      "hype_score": 92.0,
       "quadrant": "Leaders",
-      "hype_gap": -3.0
+      "hype_gap": 2.0
     },
     {
       "name": "LangGraph",
@@ -101,9 +101,9 @@
       "stale": 0,
       "age_years": 3.3,
       "adoption_score": 85.0,
-      "hype_score": 57.4,
+      "hype_score": 66.0,
       "quadrant": "Leaders",
-      "hype_gap": -27.6
+      "hype_gap": -19.0
     },
     {
       "name": "pgvector",
@@ -124,9 +124,9 @@
       "stale": 0,
       "age_years": 5.6,
       "adoption_score": 80.0,
-      "hype_score": 12.2,
+      "hype_score": 14.0,
       "quadrant": "Workhorses",
-      "hype_gap": -67.8
+      "hype_gap": -66.0
     },
     {
       "name": "Langfuse",
@@ -147,9 +147,9 @@
       "stale": 0,
       "age_years": 3.6,
       "adoption_score": 75.0,
-      "hype_score": 50.4,
+      "hype_score": 58.0,
       "quadrant": "Leaders",
-      "hype_gap": -24.6
+      "hype_gap": -17.0
     },
     {
       "name": "Ollama",
@@ -170,9 +170,9 @@
       "stale": 0,
       "age_years": 3.4,
       "adoption_score": 70.0,
-      "hype_score": 95.7,
+      "hype_score": 97.0,
       "quadrant": "Leaders",
-      "hype_gap": 25.7
+      "hype_gap": 27.0
     },
     {
       "name": "Qdrant",
@@ -193,9 +193,9 @@
       "stale": 0,
       "age_years": 6.5,
       "adoption_score": 65.0,
-      "hype_score": 27.8,
+      "hype_score": 32.0,
       "quadrant": "Leaders",
-      "hype_gap": -37.2
+      "hype_gap": -33.0
     },
     {
       "name": "Chroma",
@@ -216,9 +216,9 @@
       "stale": 0,
       "age_years": 4.2,
       "adoption_score": 60.0,
-      "hype_score": 32.2,
+      "hype_score": 37.0,
       "quadrant": "Workhorses",
-      "hype_gap": -27.8
+      "hype_gap": -23.0
     },
     {
       "name": "Browser Use",
@@ -239,9 +239,9 @@
       "stale": 0,
       "age_years": 2.1,
       "adoption_score": 55.0,
-      "hype_score": 93.0,
+      "hype_score": 96.0,
       "quadrant": "Leaders",
-      "hype_gap": 38.0
+      "hype_gap": 41.0
     },
     {
       "name": "Pydantic AI",
@@ -262,9 +262,9 @@
       "stale": 0,
       "age_years": 2.5,
       "adoption_score": 50.0,
-      "hype_score": 33.9,
+      "hype_score": 39.0,
       "quadrant": "Workhorses",
-      "hype_gap": -16.1
+      "hype_gap": -11.0
     },
     {
       "name": "Weaviate",
@@ -285,9 +285,9 @@
       "stale": 0,
       "age_years": 10.7,
       "adoption_score": 45.0,
-      "hype_score": 1.7,
+      "hype_score": 2.0,
       "quadrant": "Niche",
-      "hype_gap": -43.3
+      "hype_gap": -43.0
     },
     {
       "name": "promptfoo",
@@ -308,9 +308,9 @@
       "stale": 0,
       "age_years": 3.6,
       "adoption_score": 40.0,
-      "hype_score": 32.2,
+      "hype_score": 37.0,
       "quadrant": "Niche",
-      "hype_gap": -7.8
+      "hype_gap": -3.0
     },
     {
       "name": "DeepEval",
@@ -331,9 +331,9 @@
       "stale": 0,
       "age_years": 3.3,
       "adoption_score": 35.0,
-      "hype_score": 16.5,
+      "hype_score": 19.0,
       "quadrant": "Niche",
-      "hype_gap": -18.5
+      "hype_gap": -16.0
     },
     {
       "name": "Milvus",
@@ -354,9 +354,9 @@
       "stale": 0,
       "age_years": 7.2,
       "adoption_score": 30.0,
-      "hype_score": 38.3,
+      "hype_score": 44.0,
       "quadrant": "Hyped",
-      "hype_gap": 8.3
+      "hype_gap": 14.0
     },
     {
       "name": "vLLM",
@@ -377,9 +377,9 @@
       "stale": 0,
       "age_years": 3.8,
       "adoption_score": 25.0,
-      "hype_score": 75.7,
+      "hype_score": 85.0,
       "quadrant": "Hyped",
-      "hype_gap": 50.7
+      "hype_gap": 60.0
     },
     {
       "name": "CrewAI",
@@ -400,9 +400,9 @@
       "stale": 0,
       "age_years": 3.1,
       "adoption_score": 20.0,
-      "hype_score": 67.8,
+      "hype_score": 78.0,
       "quadrant": "Hyped",
-      "hype_gap": 47.8
+      "hype_gap": 58.0
     },
     {
       "name": "LlamaIndex",
@@ -423,9 +423,9 @@
       "stale": 0,
       "age_years": 4.1,
       "adoption_score": 15.0,
-      "hype_score": 58.3,
+      "hype_score": 67.0,
       "quadrant": "Hyped",
-      "hype_gap": 43.3
+      "hype_gap": 52.0
     },
     {
       "name": "Phoenix",
@@ -446,9 +446,9 @@
       "stale": 0,
       "age_years": 4.1,
       "adoption_score": 10.0,
-      "hype_score": 2.6,
+      "hype_score": 3.0,
       "quadrant": "Niche",
-      "hype_gap": -7.4
+      "hype_gap": -7.0
     },
     {
       "name": "AutoGen",
@@ -469,9 +469,9 @@
       "stale": 0,
       "age_years": 3.3,
       "adoption_score": 5.0,
-      "hype_score": 67.0,
+      "hype_score": 77.0,
       "quadrant": "Hyped",
-      "hype_gap": 62.0
+      "hype_gap": 72.0
     },
     {
       "name": "Semantic Kernel",
@@ -492,30 +492,30 @@
       "stale": 0,
       "age_years": 3.8,
       "adoption_score": 0.0,
-      "hype_score": 33.0,
+      "hype_score": 38.0,
       "quadrant": "Niche",
-      "hype_gap": 33.0
+      "hype_gap": 38.0
     },
     {
-      "name": "OpenHands",
-      "repo": "All-Hands-AI/OpenHands",
+      "name": "n8n",
+      "repo": "n8n-io/n8n",
       "category": "Agent platform",
       "has_package": 0,
-      "stars": 95125,
-      "monthly_downloads": 237337,
-      "npm_downloads_month": null,
-      "pypi_downloads_month": 237337,
+      "stars": 213457,
+      "monthly_downloads": 487970,
+      "npm_downloads_month": 487970,
+      "pypi_downloads_month": null,
       "downloads_per_star": null,
-      "stars_per_year": 34744.0,
-      "releases_12m": 80,
+      "stars_per_year": 28601.0,
+      "releases_12m": 492,
       "last_release_at": "2026-12-07",
       "days_since_push": 0,
-      "open_issues": 686,
-      "open_issues_per_1k_stars": 7.2,
+      "open_issues": 315,
+      "open_issues_per_1k_stars": 1.5,
       "stale": 0,
-      "age_years": 2.7,
+      "age_years": 7.5,
       "adoption_score": null,
-      "hype_score": 79.1,
+      "hype_score": null,
       "quadrant": "Platform (not comparable)",
       "hype_gap": null
     },
@@ -538,30 +538,30 @@
       "stale": 0,
       "age_years": 3.7,
       "adoption_score": null,
-      "hype_score": 91.3,
+      "hype_score": null,
       "quadrant": "Platform (not comparable)",
       "hype_gap": null
     },
     {
-      "name": "n8n",
-      "repo": "n8n-io/n8n",
+      "name": "OpenHands",
+      "repo": "All-Hands-AI/OpenHands",
       "category": "Agent platform",
       "has_package": 0,
-      "stars": 213457,
-      "monthly_downloads": 487970,
-      "npm_downloads_month": 487970,
-      "pypi_downloads_month": null,
+      "stars": 95125,
+      "monthly_downloads": 237337,
+      "npm_downloads_month": null,
+      "pypi_downloads_month": 237337,
       "downloads_per_star": null,
-      "stars_per_year": 28601.0,
-      "releases_12m": 492,
+      "stars_per_year": 34744.0,
+      "releases_12m": 80,
       "last_release_at": "2026-12-07",
       "days_since_push": 0,
-      "open_issues": 315,
-      "open_issues_per_1k_stars": 1.5,
+      "open_issues": 686,
+      "open_issues_per_1k_stars": 7.2,
       "stale": 0,
-      "age_years": 7.5,
+      "age_years": 2.7,
       "adoption_score": null,
-      "hype_score": 87.0,
+      "hype_score": null,
       "quadrant": "Platform (not comparable)",
       "hype_gap": null
     }

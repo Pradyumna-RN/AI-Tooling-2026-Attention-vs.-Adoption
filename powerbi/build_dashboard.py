@@ -918,7 +918,7 @@ def build_page2(D, templates):
         "Method: GitHub stars, open issues (excl. PRs), age, last push and releases (paginated to the 12-month cutoff) "
         "from GitHub REST API, npm registry and pypistats.org. "
         "Adoption = monthly installs percentile only (libraries only; installs-per-star dropped so stars don't build the gap into the formula). "
-        "Hype = 60% star velocity + 40% stars (all tools).\n"
+        "Hype = 60% star velocity + 40% stars (same 21 libraries, so the gap is like-for-like).\n"
         "Caveats: downloads include CI, mirrors and transitive dependency installs (inflating e.g. OpenAI SDK), so they "
         "overstate deliberate use for some; Ollama is mostly installed outside npm/PyPI, so it is undercounted like the "
         "platforms. Stars are gameable. Vercel count is a floor (10k cap); pgvector's is missing, not zero. "
