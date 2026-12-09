@@ -22,7 +22,7 @@ table TopGap
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "\TopGap.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(Text.ToBinary("Tool,HypeGap" & "#(cr,lf)" & "OpenAI SDK,-73.0" & "#(cr,lf)" & "AutoGen,72.0" & "#(cr,lf)" & "pgvector,-66.0" & "#(cr,lf)" & "vLLM,60.0" & "#(cr,lf)" & "CrewAI,58.0" & "#(cr,lf)" & "Vercel AI SDK,-53.0" & "#(cr,lf)" & "LlamaIndex,52.0" & "#(cr,lf)" & "Weaviate,-43.0" & "#(cr,lf)" & "Browser Use,41.0" & "#(cr,lf)" & "Semantic Kernel,38.0"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Tool", type text}, {"HypeGap", type number}})
 				in

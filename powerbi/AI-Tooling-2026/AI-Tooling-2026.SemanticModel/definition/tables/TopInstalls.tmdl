@@ -22,7 +22,7 @@ table TopInstalls
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "\TopInstalls.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(Text.ToBinary("Tool,MonthlyInstalls" & "#(cr,lf)" & "OpenAI SDK,655836394" & "#(cr,lf)" & "Vercel AI SDK,193855018" & "#(cr,lf)" & "LangChain,175720206" & "#(cr,lf)" & "LangGraph,61595394" & "#(cr,lf)" & "pgvector,43889956" & "#(cr,lf)" & "Langfuse,41106674" & "#(cr,lf)" & "Ollama,17197637" & "#(cr,lf)" & "Qdrant,17093220" & "#(cr,lf)" & "Chroma,8725388" & "#(cr,lf)" & "Browser Use,8235164"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Tool", type text}, {"MonthlyInstalls", Int64.Type}})
 				in

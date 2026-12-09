@@ -1,4 +1,4 @@
-expression DataFolder = "data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression DataFolder = "data" meta [IsParameterQuery=true, Type="Text"]
 	lineageTag: 818ea49b-997e-5865-82fd-ef0a8d10ff5a
 
 	annotation PBI_ResultType = Text

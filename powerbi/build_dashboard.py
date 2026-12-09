@@ -13,8 +13,9 @@ Usage (from this folder):
     python build_dashboard.py
 
 Then open AI-Tooling-2026/AI-Tooling-2026.pbip in Power BI Desktop and hit Refresh
-(the semantic model reads the CSVs in AI-Tooling-2026/data via the `DataFolder`
-parameter query in expressions.tmdl -- point it at that folder if you move the project).
+(CSV data is embedded in the model queries -- no external file paths, so the
+project works from any folder; the CSVs in AI-Tooling-2026/data are kept as a
+readable export of the same rows).
 
 What this script does:
   1. Regenerates the CSVs in AI-Tooling-2026/data from data.json in this folder
@@ -959,9 +960,40 @@ def write_page(page_folder, page_display, visuals):
     (page_dir / "page.json").write_text(json.dumps(page_json, indent=2), encoding="utf-8")
 
 
+def embed_csv_sources():
+    # Embed each CSV's text directly in its M query instead of File.Contents at
+    # a DataFolder path. Desktop rejects relative paths ("must be a valid
+    # absolute path") and absolute paths break portability (any clone location,
+    # Publish to web, other machines). Embedded literals need no files at all;
+    # the CSVs in data/ remain as the readable export of the same rows.
+    import re as _re
+    exprs_path = MODEL_DEF / "expressions.tmdl"
+    exprs = exprs_path.read_text(encoding="utf-8")
+    exprs = exprs.replace(", IsParameterQueryRequired=true", "")
+    exprs_path.write_text(exprs, encoding="utf-8")
+    for table in ["Tools", "Libraries", "TopGap", "TopAdoption", "TopIssues",
+                  "Quadrants", "TopInstalls", "Categories"]:
+        csv_text = (DATA_DIR / f"{table}.csv").read_text(encoding="utf-8").strip("\r\n")
+        assert '"' not in csv_text, f"{table}.csv contains a quote; extend escaping"
+        lines = csv_text.splitlines()
+        m_text = ' & "#(cr,lf)" & '.join(f'"{ln}"' for ln in lines)
+        source_line = (
+            f'Source = Csv.Document(Text.ToBinary({m_text}), '
+            f'[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),')
+        path = MODEL_DEF / "tables" / f"{table}.tmdl"
+        text = path.read_text(encoding="utf-8")
+        new_text, n = _re.subn(
+            r'(?m)^(\s*)Source = Csv\.Document\(.*\[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle\.Csv\]\),',
+            lambda mo: mo.group(1) + source_line, text)
+        if n != 1:
+            raise RuntimeError(f"{table}.tmdl: expected 1 Source line, replaced {n}")
+        path.write_text(new_text, encoding="utf-8")
+
+
 def main():
     D = load_dataset()
     regenerate_csvs(D)
+    embed_csv_sources()
     patch_libraries_tmdl()
     patch_categories_tmdl()
     patch_tools_tmdl()

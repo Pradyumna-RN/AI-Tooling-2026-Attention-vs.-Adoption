@@ -40,7 +40,7 @@ table Quadrants
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "\Quadrants.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(Text.ToBinary("Quadrant,Tools,Installs,Stars" & "#(cr,lf)" & "Workhorses,5,908930443,136168" & "#(cr,lf)" & "Leaders,6,320948295,583368" & "#(cr,lf)" & "Niche,5,14898106,106515" & "#(cr,lf)" & "Hyped,5,10691015,322083" & "#(cr,lf)" & "Platform (not comparable),3,725307,471210"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Quadrant", type text}, {"Tools", Int64.Type}, {"Installs", Int64.Type}, {"Stars", Int64.Type}})
 				in

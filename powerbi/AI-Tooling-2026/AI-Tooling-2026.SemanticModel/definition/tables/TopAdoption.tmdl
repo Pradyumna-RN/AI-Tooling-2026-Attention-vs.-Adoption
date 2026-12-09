@@ -33,7 +33,7 @@ table TopAdoption
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "\TopAdoption.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(Text.ToBinary("Tool,AdoptionScore,HypeScore" & "#(cr,lf)" & "OpenAI SDK,100.0,27.0" & "#(cr,lf)" & "Vercel AI SDK,95.0,42.0" & "#(cr,lf)" & "LangChain,90.0,92.0" & "#(cr,lf)" & "LangGraph,85.0,66.0" & "#(cr,lf)" & "pgvector,80.0,14.0" & "#(cr,lf)" & "Langfuse,75.0,58.0" & "#(cr,lf)" & "Ollama,70.0,97.0" & "#(cr,lf)" & "Qdrant,65.0,32.0" & "#(cr,lf)" & "Chroma,60.0,37.0" & "#(cr,lf)" & "Browser Use,55.0,96.0"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Tool", type text}, {"AdoptionScore", type number}, {"HypeScore", type number}})
 				in

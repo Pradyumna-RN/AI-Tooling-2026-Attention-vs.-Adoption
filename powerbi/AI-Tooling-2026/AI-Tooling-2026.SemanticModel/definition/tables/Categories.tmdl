@@ -44,7 +44,7 @@ table Categories
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "\Categories.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(Text.ToBinary("Category,Tools,Installs,Stars" & "#(cr,lf)" & "Model SDK,2,849691412,60760" & "#(cr,lf)" & "Agent framework,7,255474149,493577" & "#(cr,lf)" & "Vector store,5,78587710,153559" & "#(cr,lf)" & "Observability,2,41641044,50932" & "#(cr,lf)" & "Inference,2,20046782,288025" & "#(cr,lf)" & "Evaluation,2,8341400,48093" & "#(cr,lf)" & "RAG framework,1,1685362,53188"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Category", type text}, {"Tools", Int64.Type}, {"Installs", Int64.Type}, {"Stars", Int64.Type}})
 				in

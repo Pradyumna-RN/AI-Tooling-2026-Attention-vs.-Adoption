@@ -22,7 +22,7 @@ table TopIssues
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "\TopIssues.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(Text.ToBinary("Tool,OpenIssuesPer1k" & "#(cr,lf)" & "Phoenix,87.5" & "#(cr,lf)" & "Pydantic AI,83.4" & "#(cr,lf)" & "vLLM,32.5" & "#(cr,lf)" & "Weaviate,30.8" & "#(cr,lf)" & "Milvus,23.5" & "#(cr,lf)" & "Vercel AI SDK,21.7" & "#(cr,lf)" & "DeepEval,18.3" & "#(cr,lf)" & "Ollama,14.5" & "#(cr,lf)" & "Qdrant,14.2" & "#(cr,lf)" & "Chroma,13.1"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Tool", type text}, {"OpenIssuesPer1k", type number}})
 				in

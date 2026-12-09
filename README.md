@@ -61,7 +61,7 @@ GITHUB_TOKEN=<token> python src/collect.py --refresh   # token avoids the 60 req
 python src/analyze.py
 python powerbi/build_dashboard.py
 # open powerbi/AI-Tooling-2026/AI-Tooling-2026.pbip in Power BI Desktop and Refresh
-# (the model reads CSVs via the DataFolder parameter — "data" relative to the project folder)
+# (CSV data is embedded in the model queries — no file paths or parameters to set, works from any folder)
 ```
 
 **Skills demonstrated:** API data collection (GitHub REST, npm, PyPI) · SQL (DuckDB percentile scoring) · Python (pandas, scipy, matplotlib) · Power BI (PBIP, DAX, custom theme) · data‑quality handling (missing vs zero, pagination caps, renamed repos) · metric design (like‑for‑like populations, sensitivity checks)
