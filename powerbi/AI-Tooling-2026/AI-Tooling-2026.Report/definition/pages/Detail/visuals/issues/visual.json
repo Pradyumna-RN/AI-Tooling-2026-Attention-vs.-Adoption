@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "issues",
   "position": {
-    "x": 652,
-    "y": 104,
+    "x": 641,
+    "y": 112,
     "z": 1000,
-    "height": 334,
+    "height": 327,
     "width": 604,
     "tabOrder": 1000
   },
@@ -236,17 +236,6 @@
                 }
               }
             },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6B6D7A'"
-                    }
-                  }
-                }
-              }
-            },
             "labelColor": {
               "solid": {
                 "color": {
@@ -300,17 +289,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9.5D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6B6D7A'"
-                    }
-                  }
                 }
               }
             },

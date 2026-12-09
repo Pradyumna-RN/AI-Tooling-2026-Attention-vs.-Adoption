@@ -295,7 +295,6 @@ def axis_props(title=None, font_size=9.5, grid=True, units=None, start=None, end
     props = {
         "show": lit("true"),
         "fontSize": lit_num(font_size),
-        "fontColor": solid(MUTED),
         "labelColor": solid(MUTED),
         "showAxisTitle": lit("true" if title else "false"),
     }
@@ -603,16 +602,20 @@ def load_template(page, name):
     raise FileNotFoundError(f"template visual not found anywhere: {name}")
 
 
-def kpi_card(template, name, x, w, title, subtitle, color):
+def kpi_card(template, name, x, w, title, subtitle, color, units=None, precision=0):
     v = copy.deepcopy(template)
     v["name"] = name
-    v["position"] = {"x": x, "y": 104, "z": 1000, "height": 88, "width": w, "tabOrder": 1000}
+    v["position"] = {"x": x, "y": 98, "z": 1000, "height": 101, "width": w, "tabOrder": 1000}
+    label_props = {
+        "color": solid(color),
+        "fontSize": lit_num(20),
+        "fontFamily": lit_str("Segoe UI"),
+    }
+    if units is not None:
+        label_props["labelDisplayUnits"] = lit_num(units)
+        label_props["labelPrecision"] = lit(f"{precision}L")
     v["visual"]["objects"] = {
-        "labels": [obj({
-            "color": solid(color),
-            "fontSize": lit_num(20),
-            "fontFamily": lit_str("Segoe UI"),
-        })],
+        "labels": [obj(label_props)],
         "categoryLabels": [obj({"show": lit("false")})],
     }
     container = title_obj(title, subtitle, size=10.5)
@@ -621,18 +624,32 @@ def kpi_card(template, name, x, w, title, subtitle, color):
     return v
 
 
-def slicer(name, x, w, field_entity, field_prop, title, synced=False, z=2000):
+def slicer(name, x, w, field_entity, field_prop, title, sync_group=None, z=2000):
+    # Dropdown-style header slicers (mode Dropdown, no slicer header row),
+    # sitting in the header band at y=9, height 77.
     container = title_obj(title, size=10.5)
     container.update(card_chrome(radius=10))
     extra = None
-    if synced:
-        extra = {"syncGroup": {"groupName": "CategorySlicer1",
+    if sync_group:
+        extra = {"syncGroup": {"groupName": sync_group,
                                "fieldChanges": True, "filterChanges": True}}
+    dropdown_props = {
+        "borderColor": {"solid": {"color": {"expr": {"ThemeDataColor": {"ColorId": 1, "Percent": 0}}}}},
+        "borderRadius": lit("7L"),
+    }
+    if sync_group == "CategorySlicer1":
+        dropdown_props["accentBarShow"] = lit("false")
     return visual(
-        name, x, 20, w, 56, z, "slicer",
+        name, x, 9, w, 77, z, "slicer",
         query={"queryState": {"Values": {"projections": [
             column_proj(field_entity, field_prop, active=True)]}}},
-        objects={"data": [obj({"show": lit("true")})]},
+        objects={
+            "data": [obj({"mode": lit_str("Dropdown")})],
+            "header": [obj({"show": lit("false")})],
+            "general": [obj({"selfFilterEnabled": lit("true")})],
+            "items": [obj({"textSize": lit("11D")})],
+            "dropdown": [obj(dropdown_props)],
+        },
         container=container, extra_visual=extra)
 
 
@@ -650,31 +667,30 @@ def build_page1(D, templates):
     visuals["header"] = header_band(
         "● SNAPSHOT · GITHUB + NPM + PYPI · DEC 2026",
         "AI tooling: attention is not adoption",
-        "Stars measure attention. Installs measure adoption. The gap between them is the story.   →   Page 2: adoption map, maintenance & all 24 tools")
-    visuals["slicerCat"] = slicer("slicerCat", 972, 284, "Tools", "Category", "Filter by category", synced=True)
+        "Stars measure attention. Installs measure adoption. The gap between them is the story.")
+    visuals["slicerCat"] = slicer("slicerCat", 764, 239, "Tools", "Category",
+                                  "Filter by category", sync_group="CategorySlicer1")
+    visuals["slicerQuad"] = slicer("slicerQuad", 1014, 239, "Tools", "Quadrant",
+                                   "Filter by Quadrant", sync_group="Quadrant")
 
     # KPI cards (templates carry the existing measure bindings)
     kpi_specs = [
-        ("kpi1", "Tools tracked", "21 libraries · 3 platforms", INK),
-        ("kpi2", "Monthly installs", "npm + PyPI · last 30 days", INDIGO),
-        ("kpi3", "GitHub stars", "attention across all repos", TEAL_DARK),
-        ("kpi4", "Top-2 concentration", "of installs from 2 SDKs", AMBER),
-        ("kpi5", "No release in 12m", "of 21 libraries", AMBER),
+        ("kpi1", "Tools tracked", "21 libraries · 3 platforms", INK, None, 0),
+        ("kpi2", "Monthly installs", "npm + PyPI · last 30 days", INDIGO, 1000000000, 2),
+        ("kpi3", "GitHub stars", "attention across all repos", TEAL_DARK, None, 0),
+        ("kpi4", "Top-2 concentration", "of installs from 2 SDKs", AMBER, None, 0),
+        ("kpi5", "No release in 12m", "of 21 libraries", AMBER, None, 0),
     ]
     gap = 12
     kw = (CONTENT_W - gap * 4) // 5
-    for i, (tname, title, sub, color) in enumerate(kpi_specs):
+    for i, (tname, title, sub, color, units, prec) in enumerate(kpi_specs):
         visuals[tname] = kpi_card(templates[tname], tname, MARGIN + i * (kw + gap), kw,
-                                  title, sub, color)
-
-    for lv in section_label("secGap", "01 · Who is talked about vs. who is installed",
-                            "Hype − adoption · amber = hyped · teal = workhorse · + = more attention than usage"):
-        visuals[lv["name"]] = lv
+                                  title, sub, color, units=units, precision=prec)
 
     # --- Gap chart -----------------------------------------------------------
     gv = copy.deepcopy(templates["gap"])
     gv["name"] = "gap"
-    gv["position"] = {"x": MARGIN, "y": 224, "z": 1000, "height": 300, "width": 740, "tabOrder": 1000}
+    gv["position"] = {"x": MARGIN, "y": 206, "z": 1000, "height": 319, "width": 740, "tabOrder": 1000}
     gv["visual"]["objects"] = {
         "dataPoint": conditional_fill("TopGap", "Hype Gap",
                                       [(1, 0, AMBER), (4, 0, TEAL), (0, 0, MUTED)], TEAL),
@@ -693,17 +709,19 @@ def build_page1(D, templates):
     # --- Category installs ---------------------------------------------------
     cv = copy.deepcopy(templates["cat"])
     cv["name"] = "cat"
-    cv["position"] = {"x": 776, "y": 224, "z": 1000, "height": 300, "width": 480, "tabOrder": 1000}
+    cv["position"] = {"x": 776, "y": 206, "z": 1000, "height": 319, "width": 480, "tabOrder": 1000}
     # Single-series indigo bars. (A Legend role here turns each category into a
     # series and collapses the bars to hairlines -- verified in Desktop.)
     cv["visual"]["query"]["queryState"].pop("Legend", None)
     cv["visual"]["query"]["queryState"].pop("Series", None)
+    cat_value_axis = axis_props(grid=True, units=1000000)
+    cat_value_axis[0]["properties"].pop("displayUnits", None)
     cv["visual"]["objects"] = {
         "dataPoint": [obj({"fill": solid(INDIGO)})],
         "labels": labels_props(True, 9, units=1000000, precision=0),
         "legend": legend_props(False),
         "categoryAxis": axis_props(),
-        "valueAxis": axis_props(grid=True, units=1000000),
+        "valueAxis": cat_value_axis,
     }
     container = chart_container("Monthly installs by category",
                                 "Sum of npm + PyPI downloads · last 30 days · libraries only")
@@ -732,7 +750,7 @@ def build_page1(D, templates):
     # --- Adoption map scatter --------------------------------------------------
     sv = copy.deepcopy(templates["scatter"])
     sv["name"] = "scatter"
-    sv["position"] = {"x": MARGIN, "y": 600, "z": 1000, "height": 224, "width": CONTENT_W, "tabOrder": 1000}
+    sv["position"] = {"x": MARGIN, "y": 595, "z": 1000, "height": 301, "width": CONTENT_W, "tabOrder": 1000}
     sv["visual"]["query"] = {
         "queryState": {
             "Category": {"projections": [column_proj("Libraries", "Tool", active=True)]},
@@ -756,8 +774,8 @@ def build_page1(D, templates):
     sv["visual"]["objects"] = {
         "bubbles": [obj({})],
         "legend": legend_props(True, "Bottom", 9),
-        "categoryAxis": axis_props("Monthly installs (log10)", start=5.4, end=9.0),
-        "valueAxis": axis_props("GitHub stars (log10)", start=4.0, end=5.4),
+        "categoryAxis": axis_props(start=5.4, end=9.0),
+        "valueAxis": axis_props(start=4.0, end=5.4),
     }
     container = chart_container(
         "The adoption map — installs vs. attention (21 libraries)",
@@ -795,9 +813,10 @@ def build_page2(D, templates):
         "● 02 · ADOPTION MAP + MAINTENANCE + ALL 24 TOOLS",
         "Used a lot ≠ maintained well",
         "Adoption vs. hype scores, support load, and the full 24-tool table — sorted most-adopted first")
-    visuals["slicerCat2"] = slicer("slicerCat2", 764, 240, "Tools", "Category",
-                                   "Filter by category", synced=True)
-    visuals["slicerQuad"] = slicer("slicerQuad", 1016, 240, "Tools", "Quadrant", "Filter by quadrant")
+    visuals["slicerCat2"] = slicer("slicerCat2", 758, 239, "Tools", "Category",
+                                   "Filter by category", sync_group="CategorySlicer1")
+    visuals["slicerQuad"] = slicer("slicerQuad", 1005, 239, "Tools", "Quadrant",
+                                   "Filter by Quadrant", sync_group="Quadrant")
 
     # --- Adoption vs hype (columns) -------------------------------------------
     sc = copy.deepcopy(templates["scores"])
@@ -822,7 +841,7 @@ def build_page2(D, templates):
     # --- Support load -----------------------------------------------------------
     iv = copy.deepcopy(templates["issues"])
     iv["name"] = "issues"
-    iv["position"] = {"x": 652, "y": 104, "z": 1000, "height": 334, "width": 604, "tabOrder": 1000}
+    iv["position"] = {"x": 641, "y": 112, "z": 1000, "height": 327, "width": 604, "tabOrder": 1000}
     iv["visual"]["objects"] = {
         "dataPoint": conditional_fill("TopIssues", "Issues per 1k", [(1, 50, AMBER)], VIOLET),
         "labels": labels_props(True, 9, precision=0),
@@ -849,7 +868,7 @@ def build_page2(D, templates):
     # --- Table: all 24 tools -------------------------------------------------------
     tv = copy.deepcopy(templates["tbl"])
     tv["name"] = "tbl"
-    tv["position"] = {"x": MARGIN, "y": 512, "z": 1000, "height": 280, "width": CONTENT_W, "tabOrder": 1000}
+    tv["position"] = {"x": MARGIN, "y": 520, "z": 1000, "height": 365, "width": CONTENT_W, "tabOrder": 1000}
     projections = tv["visual"]["query"]["queryState"]["Values"]["projections"]
     # JS column order: Tool, Category, Installs/mo, Stars, Installs/Star, Releases, Adoption, Hype, Gap, Quadrant
     keep = {(p["field"].get("Column", {}).get("Property")) for p in projections}
@@ -881,7 +900,7 @@ def build_page2(D, templates):
     tv["visual"]["query"]["sortDefinition"] = sort_by("Tools", "AdoptionScore", is_measure=False)
     widths = {"Tool": 150, "Category": 140, "MonthlyInstalls": 150, "Stars": 105,
               "InstallsPerStar": 120, "Releases 12m (display)": 110, "AdoptionScore": 105,
-              "HypeScore": 85, "HypeGap": 85, "Quadrant": 172}
+              "HypeScore": 85, "HypeGap": 85, "Quadrant": 143}
     tv["visual"]["objects"] = {
         "grid": [obj({"gridVertical": lit("false"), "gridHorizontal": lit("true"),
                       "rowPadding": lit_num(1)})],
@@ -889,24 +908,34 @@ def build_page2(D, templates):
         "total": [obj({"totals": lit("false")})],
         "values": [obj({"fontSize": lit_num(9), "fontFamily": lit_str("Segoe UI")})],
         "columnHeaders": [obj({
-            "show": lit("true"),
             "fontSize": lit_num(10),
             "bold": lit("true"),
             "fontColor": solid("#FFFFFF"),
             "backColor": solid(HEADER_BG),
             "fontFamily": lit_str("Segoe UI"),
+            "columnAdjustment": lit_str("fitToContent"),
         })],
         "columnWidth": [obj({"value": lit_num(w)}, selector={"metadata": f"Tools.{p}"})
                         for p, w in widths.items()],
-        "columnFormatting": [obj({
-            "dataBars": {
-                "positiveColor": solid(INDIGO_PALE),
-                "negativeColor": solid("#F5C6A0"),
-                "axisColor": solid("#FFFFFF"),
-                "reverseDirection": lit("false"),
-                "hideText": lit("false"),
-            },
-        }, selector={"metadata": "Tools.AdoptionScore"})],
+        "columnFormatting": [
+            obj({
+                "dataBars": {
+                    "positiveColor": solid(INDIGO_PALE),
+                    "negativeColor": solid("#F5C6A0"),
+                    "axisColor": solid("#FFFFFF"),
+                    "reverseDirection": lit("false"),
+                    "hideText": lit("false"),
+                },
+            }, selector={"metadata": "Tools.AdoptionScore"}),
+            obj({
+                "labelDisplayUnits": lit_num(1000000),
+                "labelPrecision": lit("2L"),
+            }, selector={"metadata": "Tools.MonthlyInstalls"}),
+            obj({
+                "labelDisplayUnits": lit_num(1000),
+                "labelPrecision": lit("1L"),
+            }, selector={"metadata": "Tools.Stars"}),
+        ],
     }
     container = chart_container("All 24 tools",
                                 "Sorted by adoption score · platforms (Dify, n8n, OpenHands) are not scored on installs — see page 1")
@@ -914,24 +943,10 @@ def build_page2(D, templates):
     tv["visual"]["visualContainerObjects"] = container
     visuals["tbl"] = tv
 
-    # --- Method & caveats ------------------------------------------------------------
-    method = (
-        "Method: GitHub stars, open issues (excl. PRs), age, last push and releases (paginated to the 12-month cutoff) "
-        "from GitHub REST API, npm registry and pypistats.org. "
-        "Adoption = monthly installs percentile only (libraries only; installs-per-star dropped so stars don't build the gap into the formula). "
-        "Hype = 60% star velocity + 40% stars (same 21 libraries, so the gap is like-for-like).\n"
-        "Caveats: downloads include CI, mirrors and transitive dependency installs (inflating e.g. OpenAI SDK), so they "
-        "overstate deliberate use for some; Ollama is mostly installed outside npm/PyPI, so it is undercounted like the "
-        "platforms. Stars are gameable. Vercel count is a floor (10k cap); pgvector's is missing, not zero. "
-        "Dec 2026 snapshot: stock, not growth."
-    )
-    paragraphs = [para(run("Method & caveats — ", 7, bold=True, color=INK),
-                       run(method, 7, color=MUTED))]
-    visuals["methodNote"] = textbox("methodNote", MARGIN, 800, CONTENT_W, 92, 1000, paragraphs)
     return visuals
 
 
-def write_page(page_folder, page_display, visuals):
+def write_page(page_folder, page_display, visuals, interactions=None):
     page_dir = REPORT_DEF / "pages" / page_folder
     visuals_dir = page_dir / "visuals"
     # Remove stale visual folders not in the new layout.
@@ -957,6 +972,8 @@ def write_page(page_folder, page_display, visuals):
         "height": PAGE_H,
         "width": PAGE_W,
     }
+    if interactions:
+        page_json["visualInteractions"] = interactions
     (page_dir / "page.json").write_text(json.dumps(page_json, indent=2), encoding="utf-8")
 
 
@@ -1007,8 +1024,18 @@ def main():
         for n in names:
             templates[n] = load_template(page, n)
 
-    write_page("Overview", "Overview — The Gap", build_page1(D, templates))
-    write_page("Detail", "Adoption Map & Maintenance", build_page2(D, templates))
+    write_page("Overview", "Overview \u2014 The Gap", build_page1(D, templates), interactions=[
+        {"source": "slicerCat", "target": "scatter", "type": "DataFilter"},
+        {"source": "slicerCat", "target": "cat", "type": "DataFilter"},
+    ])
+    write_page("Detail", "Adoption Map & Maintenance", build_page2(D, templates), interactions=[
+        {"source": "slicerQuad", "target": "slicerCat2", "type": "DataFilter"},
+        {"source": "slicerQuad", "target": "scores", "type": "DataFilter"},
+        {"source": "issues", "target": "scores", "type": "HighlightFilter"},
+        {"source": "slicerQuad", "target": "header", "type": "DataFilter"},
+        {"source": "slicerQuad", "target": "tbl", "type": "DataFilter"},
+        {"source": "issues", "target": "tbl", "type": "DataFilter"},
+    ])
 
     pages_path = REPORT_DEF / "pages" / "pages.json"
     pages = {

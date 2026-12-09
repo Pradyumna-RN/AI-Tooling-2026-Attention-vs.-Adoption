@@ -3,9 +3,9 @@
   "name": "tbl",
   "position": {
     "x": 24,
-    "y": 512,
+    "y": 520,
     "z": 1000,
-    "height": 280,
+    "height": 365,
     "width": 1232,
     "tabOrder": 1000
   },
@@ -58,7 +58,8 @@
               },
               "queryRef": "Tools.MonthlyInstalls",
               "nativeQueryRef": "Installs / mo",
-              "displayName": "Installs / mo"
+              "displayName": "Installs / mo",
+              "format": "0"
             },
             {
               "field": {
@@ -251,13 +252,6 @@
       "columnHeaders": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -298,6 +292,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'fitToContent'"
                 }
               }
             }
@@ -436,7 +437,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "172D"
+                  "Value": "143D"
                 }
               }
             }
@@ -501,6 +502,48 @@
           },
           "selector": {
             "metadata": "Tools.AdoptionScore"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Tools.MonthlyInstalls"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Tools.Stars"
           }
         }
       ]

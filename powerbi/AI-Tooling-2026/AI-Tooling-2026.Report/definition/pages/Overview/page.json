@@ -4,5 +4,17 @@
   "displayName": "Overview \u2014 The Gap",
   "displayOption": "FitToPage",
   "height": 900,
-  "width": 1280
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "slicerCat",
+      "target": "scatter",
+      "type": "DataFilter"
+    },
+    {
+      "source": "slicerCat",
+      "target": "cat",
+      "type": "DataFilter"
+    }
+  ]
 }

@@ -3,9 +3,9 @@
   "name": "gap",
   "position": {
     "x": 24,
-    "y": 224,
+    "y": 206,
     "z": 1000,
-    "height": 300,
+    "height": 319,
     "width": 740,
     "tabOrder": 1000
   },
@@ -290,17 +290,6 @@
                 }
               }
             },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6B6D7A'"
-                    }
-                  }
-                }
-              }
-            },
             "labelColor": {
               "solid": {
                 "color": {
@@ -354,17 +343,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9.5D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6B6D7A'"
-                    }
-                  }
                 }
               }
             },

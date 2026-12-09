@@ -207,17 +207,6 @@
                 }
               }
             },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6B6D7A'"
-                    }
-                  }
-                }
-              }
-            },
             "labelColor": {
               "solid": {
                 "color": {
@@ -271,17 +260,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9.5D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6B6D7A'"
-                    }
-                  }
                 }
               }
             },

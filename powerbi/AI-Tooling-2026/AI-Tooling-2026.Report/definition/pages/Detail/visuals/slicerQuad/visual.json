@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "slicerQuad",
   "position": {
-    "x": 1016,
-    "y": 20,
+    "x": 1005,
+    "y": 9,
     "z": 2000,
-    "height": 56,
-    "width": 240,
+    "height": 77,
+    "width": 239,
     "tabOrder": 2000
   },
   "visual": {
@@ -38,10 +38,74 @@
       "data": [
         {
           "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
             "show": {
               "expr": {
                 "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "selfFilterEnabled": {
+              "expr": {
+                "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropdown": [
+        {
+          "properties": {
+            "borderColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "borderRadius": {
+              "expr": {
+                "Literal": {
+                  "Value": "7L"
                 }
               }
             }
@@ -63,7 +127,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Filter by quadrant'"
+                  "Value": "'Filter by Quadrant'"
                 }
               }
             },
@@ -211,6 +275,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "Quadrant",
+      "fieldChanges": true,
+      "filterChanges": true
     },
     "drillFilterOtherVisuals": true
   }

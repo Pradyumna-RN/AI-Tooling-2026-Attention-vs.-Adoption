@@ -3,9 +3,9 @@
   "name": "scatter",
   "position": {
     "x": 24,
-    "y": 600,
+    "y": 595,
     "z": 1000,
-    "height": 224,
+    "height": 301,
     "width": 1232,
     "tabOrder": 1000
   },
@@ -167,17 +167,6 @@
                 }
               }
             },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6B6D7A'"
-                    }
-                  }
-                }
-              }
-            },
             "labelColor": {
               "solid": {
                 "color": {
@@ -192,7 +181,7 @@
             "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -207,20 +196,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9.0D"
-                }
-              }
-            },
-            "axisTitleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Monthly installs (log10)'"
-                }
-              }
-            },
-            "titleFontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
                 }
               }
             },
@@ -262,17 +237,6 @@
                 }
               }
             },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6B6D7A'"
-                    }
-                  }
-                }
-              }
-            },
             "labelColor": {
               "solid": {
                 "color": {
@@ -287,7 +251,7 @@
             "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -302,20 +266,6 @@
               "expr": {
                 "Literal": {
                   "Value": "5.4D"
-                }
-              }
-            },
-            "axisTitleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'GitHub stars (log10)'"
-                }
-              }
-            },
-            "titleFontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
                 }
               }
             },
@@ -550,79 +500,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "b976212692a033c27c42",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Libraries"
-              }
-            },
-            "Property": "Tool"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "8a9956389ac91cf53545",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Libraries"
-              }
-            },
-            "Property": "Category"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "c9c5cb39980c33df7d43",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Libraries"
-              }
-            },
-            "Property": "Installs (log10)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "84758ef2fb76cd99783f",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Libraries"
-              }
-            },
-            "Property": "Stars (log10)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "ef6e8c8eeff26ea6ab71",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Libraries"
-              }
-            },
-            "Property": "Releases"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

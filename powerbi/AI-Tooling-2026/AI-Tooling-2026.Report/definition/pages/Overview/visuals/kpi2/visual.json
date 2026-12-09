@@ -3,9 +3,9 @@
   "name": "kpi2",
   "position": {
     "x": 272,
-    "y": 104,
+    "y": 98,
     "z": 1000,
-    "height": 88,
+    "height": 101,
     "width": 236,
     "tabOrder": 1000
   },
@@ -28,7 +28,8 @@
               },
               "queryRef": "Tools.Total Installs",
               "nativeQueryRef": "Total Installs",
-              "displayName": "Total Installs"
+              "displayName": "Total Installs",
+              "format": "G"
             }
           ]
         }
@@ -63,6 +64,20 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
                 }
               }
             }

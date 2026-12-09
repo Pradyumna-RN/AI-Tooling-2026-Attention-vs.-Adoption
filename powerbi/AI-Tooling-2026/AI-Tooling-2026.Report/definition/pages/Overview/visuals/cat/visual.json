@@ -3,9 +3,9 @@
   "name": "cat",
   "position": {
     "x": 776,
-    "y": 224,
+    "y": 206,
     "z": 1000,
-    "height": 300,
+    "height": 319,
     "width": 480,
     "tabOrder": 1000
   },
@@ -185,17 +185,6 @@
                 }
               }
             },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6B6D7A'"
-                    }
-                  }
-                }
-              }
-            },
             "labelColor": {
               "solid": {
                 "color": {
@@ -252,17 +241,6 @@
                 }
               }
             },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6B6D7A'"
-                    }
-                  }
-                }
-              }
-            },
             "labelColor": {
               "solid": {
                 "color": {
@@ -282,13 +260,6 @@
               }
             },
             "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "displayUnits": {
               "expr": {
                 "Literal": {
                   "Value": "1000000D"

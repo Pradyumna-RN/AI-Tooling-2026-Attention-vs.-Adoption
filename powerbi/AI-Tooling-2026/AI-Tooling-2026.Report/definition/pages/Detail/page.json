@@ -4,5 +4,37 @@
   "displayName": "Adoption Map & Maintenance",
   "displayOption": "FitToPage",
   "height": 900,
-  "width": 1280
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "slicerQuad",
+      "target": "slicerCat2",
+      "type": "DataFilter"
+    },
+    {
+      "source": "slicerQuad",
+      "target": "scores",
+      "type": "DataFilter"
+    },
+    {
+      "source": "issues",
+      "target": "scores",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "slicerQuad",
+      "target": "header",
+      "type": "DataFilter"
+    },
+    {
+      "source": "slicerQuad",
+      "target": "tbl",
+      "type": "DataFilter"
+    },
+    {
+      "source": "issues",
+      "target": "tbl",
+      "type": "DataFilter"
+    }
+  ]
 }
