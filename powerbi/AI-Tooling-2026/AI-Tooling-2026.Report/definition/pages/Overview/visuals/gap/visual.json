@@ -400,7 +400,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Attention\u2013adoption gap \u2014 top 10 by |gap|'"
+                  "Value": "'Attention\u2013adoption rank gap \u2014 top 10 by |gap|'"
                 }
               }
             },

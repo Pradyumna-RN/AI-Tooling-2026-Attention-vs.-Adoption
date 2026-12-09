@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "11 tools shipped 100+ releases in the last year, while AutoGen shipped none. ",
+                    "value": "11 of 24 tools shipped 100+ releases in the last year. ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -27,7 +27,7 @@
                     }
                   },
                   {
-                    "value": "Adoption without maintenance is a hidden cost",
+                    "value": "AutoGen is the only library with no release in 12 months",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -36,7 +36,7 @@
                     }
                   },
                   {
-                    "value": " \u2014 the install base is real, but upgrades and security fixes may not be. Release counts are not quality: daily releases can also mean instability.",
+                    "value": " \u2014 the one clear maintenance outlier in this snapshot. Release counts are not quality: daily releases can also mean instability, and one snapshot says nothing about trajectory.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",

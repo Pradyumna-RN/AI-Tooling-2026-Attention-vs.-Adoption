@@ -701,7 +701,7 @@ def build_page1(D, templates):
         "valueAxis": axis_props(grid=True),
     }
     # No subtitle on this card: the freed height lets all 10 bars fit without scrolling.
-    container = chart_container("Attention–adoption gap — top 10 by |gap|", None)
+    container = chart_container("Attention–adoption rank gap — top 10 by |gap|", None)
     container.update(card_chrome())
     gv["visual"]["visualContainerObjects"] = container
     visuals["gap"] = gv
@@ -811,7 +811,7 @@ def build_page2(D, templates):
     visuals["canvas"] = canvas_visual()
     visuals["header"] = header_band(
         "● 02 · ADOPTION MAP + MAINTENANCE + ALL 24 TOOLS",
-        "Used a lot ≠ maintained well",
+        "Maintenance: one clear outlier",
         "Adoption vs. hype scores, support load, and the full 24-tool table — sorted most-adopted first")
     visuals["slicerCat2"] = slicer("slicerCat2", 758, 239, "Tools", "Category",
                                    "Filter by category", sync_group="CategorySlicer1")
@@ -850,7 +850,8 @@ def build_page2(D, templates):
         "categoryAxis": axis_props(font_size=9),
         "valueAxis": axis_props(grid=True),
     }
-    container = chart_container("Open issues per 1,000 stars — amber = over 50", None)
+    container = chart_container("Open issues per 1,000 stars — amber = over 50",
+                                "Ratio metric: small-star tools (e.g. Phoenix) inflate it")
     container.update(card_chrome())
     iv["visual"]["visualContainerObjects"] = container
     visuals["issues"] = iv
@@ -859,10 +860,11 @@ def build_page2(D, templates):
     n100 = len([t for t in tools if (t["releases_12m"] or 0) >= 100])
     zero = [t["name"] for t in libs if t["releases_12m"] == 0]
     visuals["insightMaint"] = insight_box("insightMaint", 446, 58, [
-        (f"{n100} tools shipped 100+ releases in the last year, while {', '.join(zero)} shipped none. ", False),
-        ("Adoption without maintenance is a hidden cost", True),
-        (" — the install base is real, but upgrades and security fixes may not be. "
-         "Release counts are not quality: daily releases can also mean instability.", False),
+        (f"{n100} of 24 tools shipped 100+ releases in the last year. ", False),
+        (f"{', '.join(zero)} is the only library with no release in 12 months", True),
+        (" — the one clear maintenance outlier in this snapshot. "
+         "Release counts are not quality: daily releases can also mean instability, "
+         "and one snapshot says nothing about trajectory.", False),
     ])
 
     # --- Table: all 24 tools -------------------------------------------------------
