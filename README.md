@@ -25,7 +25,7 @@
 
 ## Method
 
-**Pipeline:** `src/collect.py` pulls GitHub REST (stars, issues‑only counts excluding PRs, releases **paginated to the 12‑month cutoff**, last release = max `published_at`), npm and PyPI monthly downloads, with response caching. `sql/01_adoption_metrics.sql` + `src/analyze.py` score the tools; `powerbi/build_dashboard.py` regenerates the report CSVs from `powerbi/data.json` and rebuilds the two‑page PBIP report.
+**Pipeline:** `src/collect.py` pulls GitHub REST (stars, issues‑only counts excluding PRs, releases **paginated to the 12‑month cutoff**, last release = max `published_at`), npm and PyPI monthly downloads, with response caching. `sql/01_adoption_metrics.sql` + `src/analyze.py` score the tools and export `powerbi/data.json`; the two‑page PBIP report (`powerbi/AI-Tooling-2026/`) has the scored CSV data embedded in its model queries.
 
 **Scores (0–100, percentile composites):** *Adoption* = monthly installs percentile alone, ranked over the 21 libraries only (installs‑per‑star was dropped so stars don't build part of the gap into the formula). *Hype* = 60% star velocity + 40% absolute stars, ranked over **the same 21 libraries** so the gap is like‑for‑like; the 3 platforms get no hype score — they are not rankable by installs (see below). Recomputing hype over 21 instead of 24 tools does not change the conclusions: AutoGen is still the #1 gap (+72, was +62) and the top workhorses are unchanged. *Gap* = hype − adoption. Quadrants split libraries at their median installs/stars. Maintenance (releases in 12m, days since push) is shown separately and does not enter the adoption score; no tool is stale by a 90‑day‑since‑push definition (range 0–26 days). Ages and the release window are computed as of a fixed snapshot date (2026‑12‑08), not the run date.
 
@@ -64,7 +64,6 @@
 pip install -r requirements.txt
 GITHUB_TOKEN=<token> python src/collect.py --refresh   # token avoids the 60 req/hr anonymous limit
 python src/analyze.py
-python powerbi/build_dashboard.py
 # open powerbi/AI-Tooling-2026/AI-Tooling-2026.pbip in Power BI Desktop and Refresh
 # (CSV data is embedded in the model queries — no file paths or parameters to set, works from any folder)
 ```
