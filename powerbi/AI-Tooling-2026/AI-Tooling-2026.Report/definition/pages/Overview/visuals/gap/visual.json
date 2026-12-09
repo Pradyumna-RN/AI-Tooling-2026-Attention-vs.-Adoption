@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 206,
-    "z": 1000,
+    "z": 2000,
     "height": 319,
     "width": 740,
-    "tabOrder": 1000
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -400,7 +400,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Attention\u2013adoption rank gap \u2014 top 10 by |gap|'"
+                  "Value": "'Attention–adoption rank gap — top 10 by |gap|'"
                 }
               }
             },

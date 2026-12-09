@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 0,
-    "z": 1000,
+    "z": 3000,
     "height": 96,
     "width": 1280,
-    "tabOrder": 1000
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "\u25cf SNAPSHOT \u00b7 GITHUB + NPM + PYPI \u00b7 DEC 2026",
+                    "value": "● SNAPSHOT · GITHUB + NPM + PYPI · DEC 2026",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",
@@ -164,7 +164,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": false
+    }
   }
 }

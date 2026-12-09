@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 520,
-    "z": 1000,
+    "z": 5000,
     "height": 365,
     "width": 1232,
-    "tabOrder": 1000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "tableEx",
@@ -614,7 +614,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sorted by adoption score \u00b7 platforms (Dify, n8n, OpenHands) are not scored on installs \u2014 see page 1'"
+                  "Value": "'Sorted by adoption score · platforms (Dify, n8n, OpenHands) are not scored on installs — see page 1'"
                 }
               }
             },

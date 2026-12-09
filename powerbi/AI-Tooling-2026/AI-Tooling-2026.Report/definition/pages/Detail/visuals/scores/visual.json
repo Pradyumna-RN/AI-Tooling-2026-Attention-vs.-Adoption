@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 104,
-    "z": 1000,
+    "z": 4000,
     "height": 334,
     "width": 604,
-    "tabOrder": 1000
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -317,7 +317,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Adoption vs. hype score \u2014 top 10 by adoption'"
+                  "Value": "'Adoption vs. hype score — top 10 by adoption'"
                 }
               }
             },

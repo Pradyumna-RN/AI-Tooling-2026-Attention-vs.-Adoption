@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 595,
-    "z": 1000,
+    "z": 10000,
     "height": 301,
     "width": 1232,
-    "tabOrder": 1000
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -32,22 +32,22 @@
             }
           ]
         },
-        "Series": {
+        "Size": {
           "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "Libraries"
                     }
                   },
-                  "Property": "Category"
+                  "Property": "Bubble Size"
                 }
               },
-              "queryRef": "Libraries.Category",
-              "nativeQueryRef": "Category",
-              "active": true
+              "queryRef": "Libraries.Bubble Size",
+              "nativeQueryRef": "Bubble Size",
+              "displayName": "Releases (12m, log scale)"
             }
           ]
         },
@@ -66,6 +66,7 @@
               },
               "queryRef": "Libraries.Installs (log10)",
               "nativeQueryRef": "Installs (log10)",
+              "active": true,
               "displayName": "Monthly installs (log10)"
             }
           ]
@@ -86,25 +87,6 @@
               "queryRef": "Libraries.Stars (log10)",
               "nativeQueryRef": "Stars (log10)",
               "displayName": "GitHub stars (log10)"
-            }
-          ]
-        },
-        "Size": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Libraries"
-                    }
-                  },
-                  "Property": "Bubble Size"
-                }
-              },
-              "queryRef": "Libraries.Bubble Size",
-              "nativeQueryRef": "Bubble Size",
-              "displayName": "Releases (12m, log scale)"
             }
           ]
         }
@@ -289,6 +271,26 @@
             }
           }
         }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -305,7 +307,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'The adoption map \u2014 installs vs. attention (21 libraries)'"
+                  "Value": "'The adoption map — installs vs. attention (21 libraries)'"
                 }
               }
             },
@@ -357,7 +359,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bubble size = releases in last 12 months \u00b7 colour = category \u00b7 bottom-right = workhorses, top-left = hyped'"
+                  "Value": "'Bubble size = releases in last 12 months · colour = category · bottom-right = workhorses, top-left = hyped'"
                 }
               }
             },

@@ -4,10 +4,10 @@
   "position": {
     "x": 641,
     "y": 112,
-    "z": 1000,
+    "z": 3000,
     "height": 327,
     "width": 604,
-    "tabOrder": 1000
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -346,7 +346,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Open issues per 1,000 stars \u2014 amber = over 50'"
+                  "Value": "'Open issues per 1,000 stars — amber = over 50'"
                 }
               }
             },

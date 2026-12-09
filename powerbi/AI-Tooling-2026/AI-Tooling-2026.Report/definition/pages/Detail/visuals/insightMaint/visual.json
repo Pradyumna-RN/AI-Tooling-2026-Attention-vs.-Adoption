@@ -3,11 +3,11 @@
   "name": "insightMaint",
   "position": {
     "x": 24,
-    "y": 446,
-    "z": 1000,
-    "height": 58,
+    "y": 448,
+    "z": 2000,
+    "height": 60,
     "width": 1232,
-    "tabOrder": 1000
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "textbox",
@@ -23,24 +23,24 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
-                      "color": "#17123B"
+                      "color": "#17123b"
                     }
                   },
                   {
                     "value": "AutoGen is the only library with no release in 12 months",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
-                      "fontWeight": "bold",
-                      "color": "#17123B"
+                      "color": "#17123b"
                     }
                   },
                   {
-                    "value": " \u2014 the one clear maintenance outlier in this snapshot. Release counts are not quality: daily releases can also mean instability, and one snapshot says nothing about trajectory.",
+                    "value": " — the one clear maintenance outlier in this snapshot. Release counts are not quality: daily releases can also mean instability, and one snapshot says nothing about trajectory.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
-                      "color": "#17123B"
+                      "color": "#17123b"
                     }
                   }
                 ]
@@ -180,7 +180,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": false
+    }
   }
 }

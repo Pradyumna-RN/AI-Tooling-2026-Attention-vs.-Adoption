@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "\u25cf 02 \u00b7 ADOPTION MAP + MAINTENANCE + ALL 24 TOOLS",
+                    "value": "● 02 · ADOPTION MAP + MAINTENANCE + ALL 24 TOOLS",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",
@@ -45,7 +45,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Adoption vs. hype scores, support load, and the full 24-tool table \u2014 sorted most-adopted first",
+                    "value": "Adoption vs. hype scores, support load, and the full 24-tool table — sorted most-adopted first",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -164,7 +164,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": false
+    }
   }
 }
