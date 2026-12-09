@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "scatter",
   "position": {
-    "x": 24,
-    "y": 595,
+    "x": 23.655030800821354,
+    "y": 595.55018722067882,
     "z": 10000,
-    "height": 301,
-    "width": 1232,
+    "height": 294.99214881024278,
+    "width": 1232.8445464428071,
     "tabOrder": 10000
   },
   "visual": {
@@ -163,7 +163,7 @@
             "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -233,7 +233,7 @@
             "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
