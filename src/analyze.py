@@ -17,7 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SNAPSHOT_DATE = "2026-12-08"  # keep in sync with collect.py / the SQL snapshot_date
 SQL = ROOT / "sql" / "01_adoption_metrics.sql"
 PROCESSED = ROOT / "data" / "processed"
-DASH = ROOT / "powerbi" / "data.json"  # scored dataset consumed by powerbi/build_dashboard.py
+DASH = ROOT / "powerbi" / "data.json"  # scored dataset exported for the Power BI report
 
 
 def to_records(df: pd.DataFrame) -> list[dict]:
